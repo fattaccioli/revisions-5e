@@ -28,9 +28,9 @@ tri(el,q,k,st,fin){const r=st?.v||[];
  draw();el.onclick=e=>{const b=e.target.closest('button');if(!b||st)return;if(b.matches('.go')){if(q.l.some((_,i)=>r[i]==null)){$('.e',el).textContent='Réponds d’abord à toutes les lignes.';return}st={v:r};fin(q.l.every((l,i)=>r[i]===l[1]),r);draw()}else{r[b.dataset.i]=+b.dataset.j;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b))}}},
 tap(el,q,k,st,fin){let i=0,err=0,bons=0;const villes=new Set(M[q.map].c.map(c=>c[0]));
  const fini=v=>{el.innerHTML=`<p class="e"><b class="ok">Terminé :</b> ${v} sur ${q.l.length} trouvés du premier coup.</p><button class="btn alt re">Recommencer la carte</button>`;$('.re',el).onclick=start};
- const start=()=>{i=err=bons=0;el.innerHTML='<p class="ask" aria-live="polite"></p><div class="mm"></div><p class="e" aria-live="polite"></p>';phase()};
+ const start=()=>{i=err=bons=0;ok.length=0;el.innerHTML='<p class="ask" aria-live="polite"></p><div class="mm"></div><p class="e" aria-live="polite"></p>';phase()};
  const ok=[];
- const phase=()=>{const v=villes.has(q.l[i]);$('.mm',el).innerHTML=carte(q.map,{villes:v,cls:n=>ok.includes(n)?'done':n?'':'x'});centre(el);$('.mm svg',el).onclick=tape;demande()};
+ const phase=()=>{const v=villes.has(q.l[i]);$('.mm',el).innerHTML=carte(q.map,{villes:v&&q.l,cls:n=>ok.includes(n)?'done':n?'':'x'});centre(el);$('.mm svg',el).onclick=tape;demande()};
  const demande=()=>$('.ask',el).textContent=`${q.l[i]} (${i+1} sur ${q.l.length})`;
  const tape=e=>{const t=e.target.closest('[data-n]');if(!t)return;const n=t.dataset.n,b=q.l[i],svg=$('.mm svg',el),out=$('.e',el);
   if(n==b){if(!err)bons++;ok.push(b);out.innerHTML='<b class="ok">Oui.</b>';const p=svg.querySelector(`path[data-n="${b}"]`)||t,bb=(villes.has(b)?t:p).getBBox();svg.querySelectorAll('.lit').forEach(x=>x.classList.remove('lit'));if(!villes.has(b))p.classList.add('done');

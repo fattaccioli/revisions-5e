@@ -36,7 +36,7 @@ const ACTIVITES=[
  def('Accroissement naturel','Différence entre le taux de natalité et le taux de mortalité.'),
  def('Transition démographique','Passage d’une forte natalité et d’une forte mortalité à une faible natalité et une faible mortalité.')]},
 {id:'a2',s:'',n:'Localiser sur le planisphère',i:'Fais glisser la carte avec le doigt pour voir tous les continents.',q:[
- {t:'tap',map:'monde',q:'Touche le bon endroit',l:['Inde','Nigéria','États-Unis','Italie','Turquie','Égypte','Marseille','Le Caire']},
+ {t:'tap',map:'monde',q:'Touche le bon endroit',l:LIEUX_MONDE},
  {t:'peint',map:'monde',q:'Colorie les pays selon leur IDH',idh:IDH_MONDE,cols:[['R','Développé (plus de 0,8)'],['O','Les autres']],e:'Seuls les pays dont l’IDH dépasse 0,8 sont en rouge : États-Unis, France, Italie.'}]},
 {id:'a3',s:'',n:'Vrai ou faux ?',i:'',q:[
  vf('Un pays dont l’IDH est de 0,9 est un pays pauvre.',0,'Plus l’IDH est proche de 1, plus le pays est développé.'),

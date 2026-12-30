@@ -1,6 +1,8 @@
 // Raccourcis et activités utilisés dans plusieurs chapitres
 const IDH_MED={'Algérie':.74,'Égypte':.69,'Espagne':.88,'France':.89,'Grèce':.87,'Italie':.87,'Libye':.72,'Maroc':.63,'Syrie':.59,'Tunisie':.72,'Turquie':.76};
 const IDH_MONDE={'Égypte':.69,'États-Unis':.92,'France':.89,'Inde':.61,'Italie':.87,'Nigéria':.51,'Turquie':.76};
+// Tous les pays et toutes les villes du cours à situer sur le planisphère (les pays d'abord, puis les villes)
+const LIEUX_MONDE=['Inde','Chine','Nigéria','États-Unis','France','Italie','Turquie','Égypte','Marseille','Le Caire','Lagos','Mumbai'];
 const vf=(q,v,e)=>({t:'qcm',q,o:['Vrai','Faux'],c:v?0:1,e});
 const def=(q,m)=>({t:'txt',q,m,r:3});
 const NIGERIA={id:'a11',s:'',n:'Tracer une courbe : le Nigéria',i:'',q:[

@@ -36,7 +36,7 @@ const ACTIVITES=[
  def('Transition démographique','Passage d’une forte natalité et d’une forte mortalité à une faible natalité et une faible mortalité.'),
  def('Carte par anamorphose','Carte déformée qui met en avant un phénomène : plus un pays est peuplé, plus il est grand.')]},
 {id:'a2',s:'',n:'Localiser les pays étudiés',i:'Fais glisser la carte avec le doigt pour voir tous les continents.',q:[
- {t:'tap',map:'monde',q:'Touche le bon endroit',l:['Nigéria','États-Unis','Inde','Chine','Lagos','Mumbai']},
+ {t:'tap',map:'monde',q:'Touche le bon endroit',l:LIEUX_MONDE},
  {t:'tri',q:'Sur quel continent ?',cats:['Afrique','Amérique','Asie'],l:[['Inde',2],['Nigéria',0],['États-Unis',1],['Chine',2]],e:'Les deux pays les plus peuplés du monde, l’Inde et la Chine, sont en Asie.'}]},
 {id:'a3',s:'',n:'Vrai ou faux ?',i:'',q:[
  vf('Le taux de natalité s’écrit en %.',0,'Il s’écrit en ‰ : c’est un nombre de naissances pour 1 000 habitants.'),

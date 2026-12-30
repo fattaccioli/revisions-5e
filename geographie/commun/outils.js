@@ -11,7 +11,7 @@ function carte(k,o={}){const m=M[k];
  let s=`<svg viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="Carte muette">`+m.p.map(([n,d])=>`<path d="${d}" data-n="${n}" class="${o.cls?.(n)||(n?'':'x')}"/>`).join('');
  if(k=='monde')s+=`<path d="M0 ${GEO.eq}H${m.w}" style="stroke:#0f6a80;stroke-dasharray:7 5;stroke-width:1.5;fill:none;pointer-events:none"/><text x="60" y="${GEO.eq-6}">Équateur</text>`+(o.villes?'':`<circle data-n="Italie" cx="${GEO.it[0]}" cy="${GEO.it[1]}" r="14" fill="transparent"/>`);
  if(o.limite)s+=`<path d="${GEO.line}" style="fill:none;stroke:#1d5c2e;stroke-width:4;pointer-events:none"/><text x="318" y="124" style="font-size:22px">NORD</text><text x="370" y="196" style="font-size:22px">SUD</text>`;
- if(o.villes)s+=m.c.map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="${m.r}" fill="#10262e"/><circle data-n="${n}" cx="${x}" cy="${y}" r="${m.hit}" fill="transparent"/>`).join('');
+ if(o.villes)s+=m.c.filter(c=>o.villes.includes(c[0])).map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="${m.r}" fill="#10262e"/><circle data-n="${n}" cx="${x}" cy="${y}" r="${m.hit}" fill="transparent"/>`).join('');
  return `<div class="map ${k=='monde'?'big':''}">${s}</svg></div>`}
 function centre(el){const m=$('.map.big',el);if(m)m.scrollLeft=(m.scrollWidth-m.clientWidth)*.68}
 function etiq(svg,n,x,y){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.textContent=n;t.setAttribute('x',Math.max(38,Math.min(svg.viewBox.baseVal.width-38,x)));t.setAttribute('y',y);svg.append(t)}
