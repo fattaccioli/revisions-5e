@@ -4,9 +4,9 @@
 typos(ACTIVITES);typos(BILAN);
 const app=$('#app'),S=lire(CLE,{});
 for(const n of 'apxcs')if(!S[n]||typeof S[n]!='object'||Array.isArray(S[n]))S[n]={};
-// Clé de chaque question : son numéro, ou son nom k. Une question ajoutée reçoit toujours un k, pour ne pas décaler les réponses déjà enregistrées.
+// Clé de chaque question : son numéro, ou son nom k, ou cle si elle vient d'une autre activité. Une question ajoutée reçoit toujours un k, pour ne pas décaler les réponses déjà enregistrées.
 const Q={};
-for(const A of ACTIVITES){let n=0;A.q.forEach(q=>{q.key=A.id+'.'+(q.k||n++);Q[q.key]=q})}
+for(const A of ACTIVITES){let n=0;A.q.forEach(q=>{q.key=q.cle||A.id+'.'+(q.k||n++);Q[q.key]=q})}
 // --- scores : [bonnes réponses, total] ---
 const juste=(q,n)=>q.cols.length==2?(q.idh[n]>.8?'R':'O'):q.idh[n]>.8?'R':q.idh[n]>=.7?'O':'J';
 const points=(q,st)=>{const v=st.v;switch(q.t){
@@ -46,7 +46,7 @@ txt(el,q,k,st,fin,cours){el.innerHTML=`<textarea id="${k}" rows="${q.r}" aria-la
   else if(b.matches('.cp')){try{await navigator.clipboard.writeText(ta.value);b.textContent='Copié'}catch(x){ta.focus();ta.select()}}
   else if(b.dataset.r){const ok=b.dataset.r=='1';fin(ok,0);el.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x==b));$('.m',el).innerHTML=note(ok)}}},
 tri(el,q,k,st,fin,cours){const r=[...(st?.v||S.p[k]||[])];
- const draw=()=>{el.innerHTML=q.l.map(([n,c],i)=>`<div style="margin:0 0 14px">${n}<div class="chips" style="margin:6px 0 0">${q.cats.map((t,j)=>`<button data-i="${i}" data-j="${j}" aria-pressed="${r[i]===j}">${t}</button>`).join('')}${st?(r[i]===c?'<b class="ok" style="align-self:center">Juste</b>':`<b class="no" style="align-self:center">Réponse : ${q.cats[c]}</b>`):''}</div></div>`).join('')+(st?`<p class="e">${q.e}</p>${q.fin?carte('med',{cls:n=>IDH_MED[n]>.8?'R':IDH_MED[n]>=.7?'O':IDH_MED[n]?'J':'x',limite:1}):''}`:'<button class="btn go">Vérifier</button><p class="e" aria-live="polite"></p>')};
+ const draw=()=>{el.innerHTML=q.l.map(([n,c],i)=>`<div style="margin:0 0 14px">${n}<div class="chips" style="margin:6px 0 0">${q.cats.map((t,j)=>`<button data-i="${i}" data-j="${j}" aria-pressed="${r[i]===j}">${t}</button>`).join('')}${st?(r[i]===c?'<b class="ok" style="align-self:center">Juste</b>':`<b class="no" style="align-self:center">Réponse : ${q.cats[c]}</b>`):''}</div></div>`).join('')+(st?`<p class="e">${q.e}</p>${q.fin?G[q.fin]():''}`:'<button class="btn go">Vérifier</button><p class="e" aria-live="polite"></p>')};
  draw();el.onclick=e=>{const b=e.target.closest('button');if(!b||st)return;if(b.matches('.go')){if(q.l.some((_,i)=>r[i]==null)){$('.e',el).textContent='Réponds d’abord à toutes les lignes.';return}st={v:[...r]};fin(q.l.every((l,i)=>r[i]===l[1]),st.v);draw()}else{r[b.dataset.i]=+b.dataset.j;cours([...r]);b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b))}}},
 tap(el,q,k,st,fin,cours){let p,t0=0;const nb=q.l.length,villes=new Set(q.cont?[]:M[q.map].c.map(c=>c[0])),svg=()=>$('.mm svg',el);
  const re=()=>{const b=$('.re',el);b.hidden=false;b.onclick=()=>{p={i:0,err:0,bons:0};cours(p);cadre();phase()}};

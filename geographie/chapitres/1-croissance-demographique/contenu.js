@@ -41,8 +41,9 @@ const ACTIVITES=[
  def('Carte par anamorphose','Carte déformée qui met en avant un phénomène : plus un pays est peuplé, plus il est grand.')]},
 {id:'a2',s:'',n:'Localiser les pays et les continents',i:'Fais glisser la carte avec le doigt pour voir tous les continents.',q:[
  {t:'tap',map:'monde',q:'Touche le bon endroit',l:LIEUX_MONDE},
- {t:'tap',k:'cont',map:'monde',cont:1,q:'Touche le bon continent',l:['Europe','Afrique','Asie'],e:'La Russie est à la fois en Europe et en Asie.'},
- {t:'tri',k:'tri2',q:'Sur quel continent se trouve chaque pays ?',cats:['Europe','Afrique','Asie','Amérique'],l:[['Inde',2],['Nigéria',1],['États-Unis',3],['Chine',2],['France',0]],e:'Les deux pays les plus peuplés du monde, l’Inde et la Chine, sont en Asie.'}]},
+ {t:'tap',k:'cont',map:'monde',cont:1,q:'Touche le bon continent',l:['Europe','Afrique','Asie'],e:'La Russie est à la fois en Europe et en Asie.'}]},
+{id:'a11',s:'',n:'Les pays et leur continent',i:'Aide-toi de la carte et de sa légende.',g:'continents',q:[
+ {t:'tri',cle:'a2.tri2',q:'Sur quel continent se trouve chaque pays ?',cats:['Europe','Afrique','Asie','Amérique'],l:[['Inde',2],['Nigéria',1],['États-Unis',3],['Chine',2],['France',0]],e:'Les deux pays les plus peuplés du monde, l’Inde et la Chine, sont en Asie.'}]},
 {id:'a3',s:'',n:'Vrai ou faux ?',i:'',q:[
  vf('Le taux de natalité s’écrit en %.',0,'Il s’écrit en ‰ : c’est un nombre de naissances pour 1 000 habitants.'),
  vf('L’Inde est le pays le plus peuplé du monde.',1,'Elle est passée devant la Chine.'),
@@ -52,9 +53,15 @@ const ACTIVITES=[
 {id:'a4',s:'Séance 2 : l’Inde et le Nigéria',n:'L’Inde : une population qui augmente',i:'',h:'<table><tr><th>Inde</th><th>Années 1960</th><th>2025</th></tr><tr><td>Habitants</td><td>400 millions</td><td>1 464 millions</td></tr><tr><td>Espérance de vie</td><td>46 ans</td><td>71 ans</td></tr><tr><td>PIB par habitant</td><td>85 $</td><td>2 697 $</td></tr></table><br>',q:[
  {t:'num',q:'De combien d’années l’espérance de vie a-t-elle augmenté ?',v:25,u:'ans',e:'71 − 46 = 25 ans : les conditions de vie se sont améliorées.'},
  {t:'qcm',q:'Pourquoi la population indienne a-t-elle autant augmenté ?',o:['Beaucoup d’étrangers sont venus y vivre','La mortalité a fortement baissé et la natalité est restée élevée','La natalité a fortement augmenté'],c:1,e:'C’est un fort accroissement naturel.'},
- {t:'qcm',q:'Où la fécondité est-elle la plus forte en Inde ?',o:['Au Nord','Au Sud','Elle est partout la même'],c:0,e:'Au Sud, les femmes sont plus instruites et ont davantage accès à la contraception.'},
+ {t:'qcm',g:'inde',q:'Où la fécondité est-elle la plus forte en Inde ?',o:['Au Nord','Au Sud','Elle est partout la même'],c:0,e:'Au Sud, les femmes sont plus instruites et ont davantage accès à la contraception.'},
  {t:'qcm',q:'Qu’est-ce que la Révolution verte ?',o:['Une politique pour protéger les forêts','Un parti politique','Une forte hausse de la production agricole dans les années 1960'],c:2,e:'Elle repose sur les machines, les engrais et les pesticides.'},
  {t:'txt',q:'Tous les Indiens sont-ils bien nourris ? Justifie avec un chiffre du cours (il n’est pas dans le tableau).',m:'Non. L’Inde produit assez de nourriture, mais 800 millions d’Indiens n’ont pas accès à une nourriture diversifiée.',r:4}]},
+{id:'a10',s:'',n:'Lire une carte : la fécondité en Inde',i:'Cette carte est redessinée d’après le doc 5 du cahier. Chaque forme est un État de l’Inde.',g:'inde',q:[
+ {t:'qcm',q:'Que montre la carte ?',o:['Le nombre d’habitants de chaque État','Le nombre moyen d’enfants par femme','Le nombre de naissances pour 1 000 habitants'],c:1,e:'C’est le titre de la légende. Ce nombre s’appelle le taux de fécondité.'},
+ {t:'qcm',q:'Que veut dire la couleur rouge ?',o:['Plus de 3,2 enfants par femme','Moins de 1,8 enfant par femme','Il n’y a pas de données'],c:0,e:'Le rouge est la couleur de la fécondité la plus forte.'},
+ {t:'qcm',q:'Où se trouvent les États en rouge ?',o:['Au sud du pays','Au nord du pays','Sur la côte ouest'],c:1,e:'Ce sont l’Uttar Pradesh et le Bihar, entre New Delhi et Kolkata.'},
+ {t:'qcm',q:'Combien d’enfants par femme y a-t-il dans l’État de Mumbai ?',o:['Plus de 3,2','De 2,4 à 3,2','De 1,8 à 2,4'],c:2,e:'L’État de Mumbai est en jaune.'},
+ {t:'txt',q:'Décris la carte en une ou deux phrases, avec deux chiffres de la légende. Puis explique la différence.',m:'« En Inde, la fécondité est plus forte au Nord, où elle dépasse 3,2 enfants par femme dans deux États. Dans le Sud, elle est partout inférieure à 2,4. Au Sud, les femmes sont plus instruites et ont davantage accès à la contraception. »',r:5}]},
 {...NIGERIA,id:'a5',s:''},
 {id:'a6',s:'',n:'Le Nigéria : les défis',i:'',q:[
  {t:'qcm',q:'Que veut dire « exode rural » ?',o:['Quitter la campagne pour la ville','Quitter la ville pour la campagne','Quitter son pays'],c:0,e:'Au Nigéria, près de 6 000 personnes s’installent chaque jour à Lagos (article de 2013).'},
@@ -67,10 +74,10 @@ const ACTIVITES=[
 // Chaque ligne du bilan : [texte, questions qui la mesurent ('a1' = toute l'activité), remarque]
 const BILAN=[['Pour l’évaluation, je sais…',[
  ['définir les mots du chapitre','a1.cd a1.nat a1.0 a1.1 a1.2 a1.3 a1.4 a3.0'],
- ['localiser l’Inde, le Nigéria, les États-Unis, l’Europe, l’Afrique et l’Asie','a2'],
+ ['localiser l’Inde, le Nigéria, les États-Unis, l’Europe, l’Afrique et l’Asie','a2 a11'],
  ['citer les deux pays les plus peuplés de la planète','a3.1'],
  ['lire et expliquer un graphique','a5 a7.0 a7.1 a7.2 a8.0 a8.1 a8.2 a8.3'],
- ['lire et expliquer une carte','','Entraîne-toi avec la carte de la Turquie (chapitre 2, activité 4) et le doc 5 du cahier.'],
+ ['lire et expliquer une carte','a10'],
  ['expliquer ce qu’est une carte par anamorphose','a1.5'],
  ['expliquer la croissance démographique dans les pays pauvres et émergents','a3.2 a4.0 a4.1 a4.2 a7.avant a7.pendant a7.apres a7.vite a7.3 a7.ecovf a7.eco'],
  ['expliquer les défis que pose cette croissance','a4.3 a4.4 a6'],

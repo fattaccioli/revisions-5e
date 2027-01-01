@@ -40,16 +40,30 @@ const ACTIVITES=[
  {t:'peint',map:'monde',q:'Colorie les pays selon leur IDH',idh:IDH_MONDE,cols:[['R','Développé (plus de 0,8)'],['O','Les autres']],e:'Seuls les pays dont l’IDH dépasse 0,8 sont en rouge : États-Unis, France, Italie.'}]},
 {id:'a3',s:'',n:'Vrai ou faux ?',i:'',q:[
  vf('Un pays dont l’IDH est de 0,9 est un pays pauvre.',0,'Plus l’IDH est proche de 1, plus le pays est développé.'),
- vf('L’Inde est dans l’hémisphère Sud.',0,'Elle est dans l’hémisphère Nord, mais elle fait partie des « Suds ».'),
+ {...vf('L’Inde est dans l’hémisphère Sud.',0,'Elle est dans l’hémisphère Nord, mais elle fait partie des « Suds ».'),g:'equateur'},
  vf('Tous les pays du « Sud » ont le même niveau de développement.',0,'Les pays émergents se développent vite, les PMA restent très pauvres.'),
- vf('Dans un pays développé, tout le monde est riche.',0,'À Marseille, plusieurs arrondissements ont plus de 40 % de pauvreté.'),
- vf('En Turquie, les régions les plus riches sont à l’Est.',0,'Elles sont à l’Ouest.'),
+ {...vf('Dans un pays développé, tout le monde est riche.',0,'À Marseille, plusieurs arrondissements ont plus de 40 % de pauvreté.'),g:'marseille'},
+ {...vf('En Turquie, les régions les plus riches sont à l’Est.',0,'Elles sont à l’Ouest.'),g:'turquie'},
  vf('La population des pays pauvres augmente plus vite que celle des pays développés.',1,'Ils sont au début de leur transition démographique.')]},
 {id:'a4',s:'Séance 2 : les documents',n:'Lire une carte : la Turquie',i:'Cette carte est redessinée d’après le doc 3 du cahier.',g:'turquie',q:[
  {t:'qcm',q:'Quel indicateur la carte utilise-t-elle ?',o:['L’IDH','Le PIB par habitant','Le taux de pauvreté'],c:1,e:'La légende donne le PIB par habitant, en dollars par an.'},
  {t:'qcm',q:'Que représentent les régions en rouge ?',o:['Les régions les plus riches','Les régions les plus peuplées','Les régions pauvres'],c:0,e:'Plus de 18 000 dollars par habitant et par an.'},
  {t:'qcm',q:'Où se trouve Istanbul ?',o:['À l’est, dans une région pauvre','Au centre, dans une région intermédiaire','Au nord-ouest, dans une région riche'],c:2,e:'Istanbul est dans la région de Marmara, au nord-ouest.'},
  {t:'txt',q:'Décris la fracture en une phrase, avec deux chiffres de la légende.',m:'« À l’Ouest, le PIB par habitant dépasse 18 000 dollars par an, alors qu’à l’Est il est inférieur à 9 000 dollars : c’est une fracture Est-Ouest. »',r:4}]},
+{id:'a14',s:'',n:'Nord et Sud : les continents et les pays',i:'« Nord » veut dire pays développés, « Sud » veut dire pays émergents ou en développement.',g:'nordsud',q:[
+ {t:'qcm',q:'Où se trouvent la plupart des pays développés ?',o:['Au nord de l’équateur','Au sud de l’équateur','Sur l’équateur'],c:0,e:'Ils sont surtout en Amérique du Nord, en Europe et dans une partie de l’Asie. C’est pour cela qu’on parle de « Nord ».'},
+ {t:'tri',q:'Ce continent compte-t-il surtout des pays du Nord ou du Sud ?',cats:['Nord','Sud'],l:[['Europe',0],['Afrique',1],['Asie',1]],e:'En Asie, quelques pays sont développés, comme le Japon. Mais la plupart des pays d’Asie sont émergents ou en développement.'},
+ {t:'tri',q:'Ce pays fait-il partie du Nord ou du Sud ?',cats:['Nord','Sud'],l:[['France',0],['Inde',1],['États-Unis',0],['Nigéria',1],['Égypte',1],['Australie',0]],e:'Regarde la couleur, pas la position : l’Australie est au sud de l’équateur, mais c’est un pays développé, donc du « Nord ».'},
+ {t:'qcm',q:'L’Inde, l’Égypte et le Nigéria sont au nord de l’équateur. Pourquoi dit-on qu’ils font partie des « Suds » ?',o:['Parce qu’il y fait chaud','Parce qu’ils sont moins développés','Parce qu’ils sont très grands'],c:1,e:'« Nord » et « Sud » parlent ici de développement, pas de position sur la carte.'}]},
+{id:'a15',s:'',n:'Nord et Sud : les villes',i:'Regarde la couleur du pays où se trouve chaque ville.',g:'villes',q:[
+ {t:'tri',q:'Cette ville est-elle dans un pays du Nord ou du Sud ?',cats:['Nord','Sud'],l:[['Marseille',0],['Le Caire',1],['Lagos',1],['Mumbai',1]],e:'Marseille est en France, un pays développé. Le Caire est en Égypte, Lagos au Nigéria et Mumbai en Inde.'},
+ {t:'qcm',g:'marseille',q:'À Marseille, où se trouvent les arrondissements les plus pauvres ?',o:['Au nord et au centre','Au sud','À l’est'],c:0,e:'Ils sont en rouge : plus de 40 % des habitants y sont pauvres.'},
+ {t:'tri',q:'Ces deux lieux de Marseille sont-ils au nord ou au sud de la ville ?',cats:['Nord de la ville','Sud de la ville'],l:[['Kalliste',0],['La Cadenelle',1]],e:'Kalliste est dans un arrondissement pauvre, au nord. La Cadenelle est dans un arrondissement plus riche, au sud.'},
+ {t:'qcm',q:'Attention au piège : à Marseille, le nord de la ville est…',o:['plus riche que le sud','plus pauvre que le sud','aussi riche que le sud'],c:1,e:'C’est l’inverse du monde, où le « Nord » est le plus riche. Lis toujours la légende avant de répondre.'}]},
+{id:'a16',s:'',n:'Nord et Sud dans un pays : l’Italie',i:'Cette carte est redessinée d’après le doc 2 du cahier.',g:'italie',q:[
+ {t:'qcm',q:'Où se trouvent les régions les plus riches ?',o:['Au nord','Au sud','Dans les îles'],c:0,e:'Elles sont en rouge, par exemple autour de Milan.'},
+ {t:'tri',q:'Cette ville est-elle dans une région riche ou plus pauvre ?',cats:['Riche','Plus pauvre'],l:[['Milan',0],['Naples',1],['Palerme',1]],e:'Milan est au nord. Naples et Palerme sont au sud.'},
+ {t:'txt',q:'Décris la fracture en une phrase, avec deux chiffres de la légende.',m:'« En Italie, le PIB par habitant dépasse 28 800 euros par an dans plusieurs régions du Nord, alors qu’il est inférieur à 17 800 euros dans le Sud : c’est une fracture Nord-Sud. »',r:4}]},
 {id:'a5',s:'',n:'L’enquête des deux pays',i:'Ces deux pays sont inventés.',h:'<table><tr><th></th><th>Pays A</th><th>Pays B</th></tr><tr><td>IDH</td><td>0,45</td><td>0,92</td></tr><tr><td>Natalité</td><td>37 ‰</td><td>10 ‰</td></tr><tr><td>Mortalité</td><td>12 ‰</td><td>9 ‰</td></tr></table><br>',q:[
  {t:'qcm',q:'Quel pays est développé ?',o:['Le pays A','Le pays B'],c:1,e:'Son IDH est de 0,92, proche de 1. Le pays A (0,45) est en développement.'},
  {t:'num',q:'Accroissement naturel du pays A ?',v:25,u:'‰',e:'37 − 12 = 25 ‰'},
@@ -58,27 +72,29 @@ const ACTIVITES=[
  {t:'tri',q:'À quel pays correspond chaque défi ?',cats:['Pays A','Pays B'],l:[['Construire des écoles',0],['Payer les retraites',1],['Nourrir toute la population',0],['Trouver assez d’actifs',1],['Vacciner et soigner beaucoup d’enfants',0]],e:'A : une population jeune qui augmente vite. B : une population qui vieillit.'}]},
 {id:'a6',s:'',n:'Le zoom : trois échelles',i:'',q:[
  {t:'tri',q:'À quelle échelle se trouve chaque inégalité ?',cats:['Monde','Pays','Ville'],l:[['La France a un IDH de plus de 0,8, l’Égypte de 0,5 à 0,7',0],['Le nord de l’Italie est plus riche que le sud',1],['Kalliste et La Cadenelle, à Marseille',2],['L’Ouest et l’Est de la Turquie',1],['Les tours Nile City et le quartier à leurs pieds',2],['Les pays émergents et les PMA',0]],e:'Les inégalités existent à toutes les échelles : c’est l’idée centrale du chapitre.'},
- {t:'txt',q:'Donne un exemple précis à l’échelle d’une ville, avec un chiffre ou un fait.',m:'À Marseille, en 2009, le revenu médian était de 3 374 € par mois à La Cadenelle et de 296 € à Kalliste.',r:4}]},
+ {t:'txt',g:'marseille',q:'Donne un exemple précis à l’échelle d’une ville, avec un chiffre ou un fait.',m:'À Marseille, en 2009, le revenu médian était de 3 374 € par mois à La Cadenelle et de 296 € à Kalliste.',r:4}]},
 {id:'a7',s:'Séance 3 : rédiger',n:'Deux villes, deux inégalités',i:'Astuce : tu peux dicter avec le micro du clavier de l’iPhone, puis relire et corriger.',q:[
- {t:'txt',q:'Compare Marseille et Le Caire en 5 lignes : un point commun, une différence.',r:8,mots:['Marseille','Caire'],m:'<b>Point commun :</b> des riches et des pauvres vivent dans la même ville.<br><b>Différences possibles :</b> à Marseille, l’inégalité oppose des quartiers éloignés (Nord et Sud) ; au Caire, elle se voit dans un même quartier. Au Caire, les plus pauvres du quartier étudié n’ont ni eau courante ni électricité.'}]},
+ {t:'txt',g:'marseille',q:'Compare Marseille et Le Caire en 5 lignes : un point commun, une différence.',r:8,mots:['Marseille','Caire'],m:'<b>Point commun :</b> des riches et des pauvres vivent dans la même ville.<br><b>Différences possibles :</b> à Marseille, l’inégalité oppose des quartiers éloignés (Nord et Sud) ; au Caire, elle se voit dans un même quartier. Au Caire, les plus pauvres du quartier étudié n’ont ni eau courante ni électricité.'}]},
 {id:'a8',s:'',n:'Réponse longue',i:'',q:[
  {t:'txt',q:'En 10 à 12 lignes, montre que les inégalités de richesse existent à toutes les échelles.',r:14,mots:['fracture Nord-Sud','IDH','émergent','PMA','échelle'],m:'<b>Exemple de début :</b> « Les inégalités de richesse existent à toutes les échelles. À l’échelle mondiale, une fracture Nord-Sud sépare les pays développés, dont l’IDH est élevé, des pays en développement. »',ck:['une phrase d’introduction qui répond à la question','le monde : fracture Nord-Sud et IDH','les Suds : pays émergents et PMA','un pays : Italie ou Turquie, avec le sens de la fracture','une ville : Marseille ou Le Caire, avec un fait précis']}]},
 {id:'a9',s:'',n:'Le lien entre les deux chapitres',i:'',q:[
  {t:'txt',q:'En 6 lignes, explique pourquoi une forte croissance démographique rend le développement d’un pays pauvre plus difficile. Appuie-toi sur le Nigéria.',r:9,mots:['Nigéria','population','pauvreté'],m:'Vérifie que ta réponse contient ces idées :',ck:['la population est passée de 45 millions en 1960 à 240 millions en 2025','elle est très jeune : 60 % ont moins de 24 ans','il faut donc plus d’écoles, de soins, d’emplois et de nourriture','les villes comme Lagos grandissent plus vite que les routes','il est donc plus difficile de réduire la pauvreté']}]},
 {id:'a10',s:'Séance 4 : cartes et courbes',n:'Le Nord et le Sud en Méditerranée',i:'',q:[
  {t:'tap',map:'med',q:'Touche le bon endroit',l:['France','Égypte','Turquie','Espagne','Algérie','Grèce','Libye','Italie','Syrie','Maroc','Tunisie','Marseille','Le Caire','Istanbul','Rome','Alger']},
- {t:'peint',map:'med',q:'Colorie les pays selon leur IDH',idh:IDH_MED,cols:[['R','Plus de 0,8'],['O','0,7 à 0,8'],['J','0,5 à 0,7']],e:'L’Égypte (0,69) est juste sous le seuil de 0,7 : elle est en jaune.'},
- {t:'tri',q:'Nord ou Sud économique ?',cats:['Nord','Sud'],l:[['Turquie',1],['Grèce',0],['Tunisie',1],['Espagne',0],['Égypte',1],['Italie',0]],e:'Voici la limite Nord-Sud, d’après la carte du cahier (2015) :',fin:'med'},
- {t:'qcm',q:'La Turquie est à la même latitude que l’Espagne. Pourquoi est-elle du côté Sud ?',o:['Parce qu’elle est en Asie','Parce que c’est un pays émergent, moins développé','Parce qu’il y fait plus chaud'],c:1,e:'La limite sépare des niveaux de développement, pas des latitudes.'},
- {t:'qcm',q:'En Méditerranée, les pays développés se trouvent surtout sur…',o:['la rive nord','la rive sud','la rive est'],c:0,e:'Les pays en développement sont surtout sur les rives sud et est.'}]},
+ {t:'peint',map:'med',q:'Colorie les pays selon leur IDH',idh:IDH_MED,cols:[['R','Plus de 0,8'],['O','0,7 à 0,8'],['J','0,5 à 0,7']],e:'L’Égypte (0,69) est juste sous le seuil de 0,7 : elle est en jaune.'}]},
+{id:'a17',s:'',n:'Nord ou Sud en Méditerranée ?',i:'',g:'medit',q:[
+ {t:'tri',cle:'a10.2',q:'Nord ou Sud économique ?',cats:['Nord','Sud'],l:[['Turquie',1],['Grèce',0],['Tunisie',1],['Espagne',0],['Égypte',1],['Italie',0]],e:'Voici la limite Nord-Sud, d’après la carte du cahier (2015) :',fin:'limite'}]},
+{id:'a18',s:'',n:'Lire une carte : la limite Nord-Sud',i:'Cette carte est redessinée d’après le doc 1 du cahier.',g:'limite',q:[
+ {t:'qcm',cle:'a10.3',q:'La Turquie est à la même latitude que l’Espagne. Pourquoi est-elle du côté Sud ?',o:['Parce qu’elle est en Asie','Parce que c’est un pays émergent, moins développé','Parce qu’il y fait plus chaud'],c:1,e:'La limite sépare des niveaux de développement, pas des latitudes.'},
+ {t:'qcm',cle:'a10.4',q:'En Méditerranée, les pays développés se trouvent surtout sur…',o:['la rive nord','la rive sud','la rive est'],c:0,e:'Les pays en développement sont surtout sur les rives sud et est.'}]},
 NIGERIA,TRANSITION,UE_USA];
 // Chaque ligne du bilan : [texte, questions qui la mesurent ('a1' = toute l'activité), remarque]
 const BILAN=[['Chapitre 2',[
  ['définir IDH, pays émergent et PMA','a1.0 a1.1 a1.2 a3.0 a5.0'],
- ['expliquer la fracture Nord-Sud','a2.1 a3.1 a10.2 a10.3 a10.4'],
+ ['expliquer la fracture Nord-Sud','a2.1 a3.1 a10.2 a10.3 a10.4 a14 a15.0'],
  ['expliquer pourquoi on dit « les Nords » et « les Suds »','a3.2 a3.3 a6.0'],
- ['donner un exemple dans un pays et un dans une ville','a3.4 a4.3 a6.1 a7 a8'],
- ['lire une carte avec sa légende','a4.0 a4.1 a4.2 a10.1'],
+ ['donner un exemple dans un pays et un dans une ville','a3.4 a4.3 a6.1 a7 a8 a15.2 a15.3 a16.1 a16.2'],
+ ['lire une carte avec sa légende','a4.0 a4.1 a4.2 a10.1 a15.1 a16.0'],
  ['situer les pays et les villes étudiés','a2.0 a10.0']]],
 ['Chapitre 1',[
  ['définir natalité, mortalité, fécondité, mortalité infantile et accroissement naturel','a1.3 a1.4 a5.1 a5.2'],
