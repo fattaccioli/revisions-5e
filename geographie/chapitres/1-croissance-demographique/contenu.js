@@ -1,6 +1,6 @@
 // Contenu du chapitre 1 : fiche, activités, bilan
 const TITRE='La croissance démographique', SOUS='Chapitre 1 : la population augmente, avec quels effets ?';
-const CLE='geo5e-ch1-v1', CHAPITRE='ch1', PDF=[];
+const CLE='geo5e-ch1-v1', CHAPITRE='ch1', PDF=[['controle-blanc.pdf','Contrôle blanc : 50 minutes, sur 20']];
 const FICHE=`<h1>L’essentiel du chapitre 1</h1>
 <p><b>Questions :</b> comment répondre aux besoins d’une population mondiale qui augmente ? Quels défis cette croissance pose-t-elle ?</p>
 <p><b>À retenir :</b> depuis 1950, la population mondiale a été multipliée par 3. Elle devrait dépasser 9 milliards d’habitants en 2050. La croissance varie selon le niveau de développement des pays.</p>

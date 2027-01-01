@@ -1,5 +1,5 @@
 // Fichier écrit par maj-pwa.py : ne pas modifier à la main.
-const VERSION="90497c1d7f34";
+const VERSION="75863ffb9834";
 const FICHIERS=[
  "./francais/yvain/cartes.js",
  "./francais/yvain/decrire/decrire.css",
@@ -12,9 +12,11 @@ const FICHIERS=[
  "./francais/yvain/sommaire.js",
  "./geographie/chapitres/1-croissance-demographique/cartes.js",
  "./geographie/chapitres/1-croissance-demographique/contenu.js",
+ "./geographie/chapitres/1-croissance-demographique/controle-blanc.pdf",
  "./geographie/chapitres/1-croissance-demographique/",
  "./geographie/chapitres/2-richesse-et-pauvrete/cartes.js",
  "./geographie/chapitres/2-richesse-et-pauvrete/contenu.js",
+ "./geographie/chapitres/2-richesse-et-pauvrete/controle-blanc.pdf",
  "./geographie/chapitres/2-richesse-et-pauvrete/corrige.pdf",
  "./geographie/chapitres/2-richesse-et-pauvrete/fiche-et-activites.pdf",
  "./geographie/chapitres/2-richesse-et-pauvrete/",

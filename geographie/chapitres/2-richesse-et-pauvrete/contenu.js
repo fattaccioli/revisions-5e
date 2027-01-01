@@ -1,7 +1,7 @@
 // Contenu du chapitre 2 : fiche, activités, bilan
 const TITRE='Richesse et pauvreté dans le monde', SOUS='Chapitre 2, avec les rappels du chapitre 1';
 const CLE='geo5e-ch2-v1';
-const CHAPITRE='ch2', PDF=[['fiche-et-activites.pdf','Fiche et activités (13 pages)'],['corrige.pdf','Corrigé (5 pages)']];
+const CHAPITRE='ch2', PDF=[['controle-blanc.pdf','Contrôle blanc : 50 minutes, sur 20'],['fiche-et-activites.pdf','Fiche et activités (13 pages)'],['corrige.pdf','Corrigé de la fiche (5 pages)']];
 const FICHE=`<h1>L’essentiel du chapitre 2</h1>
 <p><b>Question :</b> quelles sont les inégalités de richesse dans le monde ?</p>
 <p><b>Réponse :</b> elles existent à toutes les échelles : entre les pays, à l’intérieur des pays et à l’intérieur des villes.</p>
