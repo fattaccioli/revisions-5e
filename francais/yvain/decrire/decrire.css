@@ -1,0 +1,7 @@
+.meth{border-bottom:1px solid var(--line);padding-bottom:8px}.meth summary{font-size:19px}.pas{margin:0 0 18px}.pas .model{margin:6px 0}.pas .mut{margin:0}
+.niv{display:flex;gap:8px;margin:4px 0 22px}.niv a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--soft);color:inherit;font-weight:800;text-decoration:none}.niv a[aria-current]{background:var(--sea);color:#fff}.niv a[aria-disabled]{opacity:.45}
+.lg{margin:0 0 12px}.lg small,.trou small{display:block;color:var(--mut);font-size:15px;font-weight:400}
+.trou{display:block;width:100%;text-align:left;background:none;border:2px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 10px;min-height:48px}.trou[aria-pressed=true]{border-color:var(--sea);background:var(--soft)}.trou:disabled{cursor:default}
+.ec{margin:0 0 18px}.ec label{display:block;font-weight:600;margin-bottom:6px}.ec.rep textarea{border-color:var(--no)}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere}details summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:48px}.mes{margin-top:28px;border-top:1px solid var(--line)}
+.fin{margin-top:18px;outline:0}[hidden]{display:none!important}

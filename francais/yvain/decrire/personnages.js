@@ -1,0 +1,41 @@
+// « Je décris » : les personnages à décrire, d'après le guide de lecture.
+// Chaque description a quatre phrases, toujours dans l'ordre : qui, caractère, preuve, rôle.
+// id : ne pas changer (progression). f : féminin. ordre : niveau 1. trous : niveau 2 [début, suite]. pieges : suites fausses.
+// mots et scenes : coup de pouce du niveau 3. modele : exemple montré après l'écriture, avec une autre preuve que les niveaux 1 et 2.
+const PERSONNAGES=[
+{id:'lunete',nom:'Lunete',f:1,
+ ordre:['Lunete est la suivante de Laudine.','Elle est rusée.','Par exemple, elle cache Yvain grâce à un anneau qui rend invisible.','Grâce à elle, Yvain épouse Laudine.'],
+ trous:[['Lunete est une jeune femme qui…','conseille Laudine.'],['Elle est…','reconnaissante.'],['Par exemple, elle aide Yvain parce qu’il…','a été bon avec elle à la cour du roi.'],['À la fin du roman, elle…','réconcilie Yvain et Laudine.']],
+ pieges:['jalouse.','épouse Gauvain.'],
+ mots:['rusée','intelligente','fidèle','courageuse','reconnaissante'],
+ scenes:['l’anneau qui rend invisible','ses conseils à Laudine','le serment à la fin du roman'],
+ modele:['Lunete est la suivante de Laudine.','Elle est intelligente.','Par exemple, elle fait jurer à Laudine d’aider le Chevalier au lion, sans lui dire que c’est Yvain.','Grâce à elle, Yvain et Laudine font la paix.']},
+{id:'lion',nom:'Le lion',
+ ordre:['Le lion est le compagnon d’Yvain.','Il est fidèle.','Par exemple, il creuse sous une porte pour aller aider son maître.','Grâce à lui, Yvain devient le Chevalier au lion.'],
+ trous:[['Le lion est un animal…','qu’Yvain a sauvé d’un serpent.'],['Il est…','reconnaissant.'],['Par exemple, il se met…','à genoux devant Yvain pour lui dire merci.'],['Pendant les combats, il…','protège son maître.']],
+ pieges:['cruel.','s’enfuit dans la forêt.'],
+ mots:['fidèle','courageux','reconnaissant','noble','fort'],
+ scenes:['le serpent','le combat contre le géant Harpin','la porte du château de Pire Aventure'],
+ modele:['Le lion est un animal qu’Yvain a sauvé.','Il est courageux.','Par exemple, il attaque le géant Harpin pour protéger son maître.','Il montre à Yvain ce que veut dire être fidèle.']},
+{id:'yvain',nom:'Yvain',
+ ordre:['Yvain est un chevalier du roi Arthur.','Il est courageux.','Par exemple, il accepte de se battre contre trois hommes pour sauver Lunete.','C’est le héros : il perd l’amour de Laudine, puis il le retrouve.'],
+ trous:[['Yvain est le cousin…','de Calogrenant.'],['Au château de Pire Aventure, il est…','généreux.'],['Par exemple, il libère…','trois cents prisonnières et ne garde rien pour lui.'],['À la fin du roman, Laudine…','lui pardonne.']],
+ pieges:['égoïste.','de Laudine.'],
+ mots:['courageux','généreux','amoureux','loyal','fier'],
+ scenes:['le lion et le serpent','Lunete au bûcher','les trois cents prisonnières'],
+ modele:['Yvain est un chevalier, fils du roi Urien.','Il est généreux.','Par exemple, il sauve un lion attaqué par un serpent.','C’est le héros : il fait une grave erreur, puis il devient meilleur.']},
+{id:'laudine',nom:'Laudine',f:1,
+ ordre:['Laudine est la dame de la fontaine.','Elle est exigeante.','Par exemple, elle donne un an à Yvain pour revenir, pas un jour de plus.','Elle épouse Yvain, puis elle le chasse parce qu’il a oublié sa promesse.'],
+ trous:[['Au début du roman, Laudine est la femme…','d’Esclados le Roux.'],['Elle est…','fidèle à sa parole.'],['Par exemple, elle fait la paix avec Yvain parce qu’elle…','l’a juré.'],['Pendant toute la deuxième partie, Yvain veut…','retrouver son amour.']],
+ pieges:['du roi Arthur.','prendre son château.'],
+ mots:['exigeante','fière','réfléchie','triste','fidèle à sa parole'],
+ scenes:['la nuit où elle réfléchit','la promesse d’un an','le serment à la fin du roman'],
+ modele:['Laudine est la dame de la fontaine et la femme d’Yvain.','Elle est réfléchie.','Par exemple, elle pense toute la nuit avant de pardonner au chevalier qui a tué son mari.','Yvain veut retrouver son amour : c’est pour cela qu’il change.']},
+{id:'gauvain',nom:'Gauvain',
+ ordre:['Gauvain est le meilleur ami d’Yvain.','Il est très fort au combat.','Par exemple, il se bat toute une journée contre Yvain, et aucun des deux ne gagne.','C’est lui qui pousse Yvain à partir aux tournois.'],
+ trous:[['Gauvain est le neveu…','du roi Arthur.'],['C’est un ami…','loyal.'],['Par exemple, quand il reconnaît Yvain à la fin du combat, il…','dit que c’est Yvain le vainqueur.'],['À cause de son conseil, Yvain…','part aux tournois et oublie sa promesse.']],
+ pieges:['jaloux.','le frappe encore plus fort.'],
+ mots:['fort','loyal','serviable','courageux','sûr de lui'],
+ scenes:['le conseil après le mariage','la promesse à Lunete','le combat contre Yvain'],
+ modele:['Gauvain est un chevalier, le neveu du roi Arthur.','Il est serviable.','Par exemple, il promet à Lunete de la défendre si elle a besoin d’aide.','Son conseil change l’histoire : Yvain part aux tournois et oublie Laudine.']}
+];
