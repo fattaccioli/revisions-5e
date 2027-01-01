@@ -1,5 +1,5 @@
 // Fichier écrit par maj-pwa.py : ne pas modifier à la main.
-const VERSION="9301bc5bfaa8";
+const VERSION="90497c1d7f34";
 const FICHIERS=[
  "./francais/yvain/cartes.js",
  "./francais/yvain/decrire/decrire.css",

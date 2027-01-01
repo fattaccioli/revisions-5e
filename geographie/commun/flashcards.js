@@ -2,7 +2,7 @@
 // Une autre matière définit window.FLASH avant ce script : {cle, titre, retour, texte, sources:[fichiers cartes.js, dans l'ordre], paquet, cartes:{identifiant: nom d'une carte de outils.js à montrer}}
 const CARTES=[];
 {
-const F=window.FLASH||{cle:'geo5e-cartes',titre:'Flashcards',cartes:{frac:'nordsud',piege:'equateur',ita:'italie',tur:'turquie',mar:'marseille'},retour:'../',texte:'Tous les chapitres',sources:ANNEE.map(c=>'../chapitres/'+c.dossier+'/cartes.js'),paquet:(ANNEE.find(c=>c.id==location.hash.slice(1))||{}).paquet};
+const F=window.FLASH||{cle:'geo5e-cartes',titre:'Flashcards',cartes:{frac:'nordsud',piege:'equateur',ita:'italie',tur:'turquie',mar:'marseille',cai:'caire'},retour:'../',texte:'Tous les chapitres',sources:ANNEE.map(c=>'../chapitres/'+c.dossier+'/cartes.js'),paquet:(ANNEE.find(c=>c.id==location.hash.slice(1))||{}).paquet};
 // B : pour chaque carte, b = niveau (0 à 4) et d = jour du retour
 const app=$('#app'),lu=lire(F.cle,{}),JOURS=[0,1,3,7,15];let B={};for(const k in lu)if(lu[k]&&typeof lu[k]=='object')B[k]=lu[k];
 let paq=F.paquet||'Tout';

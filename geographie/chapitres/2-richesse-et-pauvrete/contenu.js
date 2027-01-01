@@ -59,7 +59,8 @@ const ACTIVITES=[
  {t:'tri',q:'Cette ville est-elle dans un pays du Nord ou du Sud ?',cats:['Nord','Sud'],l:[['Marseille',0],['Le Caire',1],['Lagos',1],['Mumbai',1]],e:'Marseille est en France, un pays développé. Le Caire est en Égypte, Lagos au Nigéria et Mumbai en Inde.'},
  {t:'qcm',g:'marseille',q:'À Marseille, où se trouvent les arrondissements les plus pauvres ?',o:['Au nord et au centre','Au sud','À l’est'],c:0,e:'Ils sont en rouge : plus de 40 % des habitants y sont pauvres.'},
  {t:'tri',q:'Ces deux lieux de Marseille sont-ils au nord ou au sud de la ville ?',cats:['Nord de la ville','Sud de la ville'],l:[['Kalliste',0],['La Cadenelle',1]],e:'Kalliste est dans un arrondissement pauvre, au nord. La Cadenelle est dans un arrondissement plus riche, au sud.'},
- {t:'qcm',q:'Attention au piège : à Marseille, le nord de la ville est…',o:['plus riche que le sud','plus pauvre que le sud','aussi riche que le sud'],c:1,e:'C’est l’inverse du monde, où le « Nord » est le plus riche. Lis toujours la légende avant de répondre.'}]},
+ {t:'qcm',q:'Attention au piège : à Marseille, le nord de la ville est…',o:['plus riche que le sud','plus pauvre que le sud','aussi riche que le sud'],c:1,e:'C’est l’inverse du monde, où le « Nord » est le plus riche. Lis toujours la légende avant de répondre.'},
+ {t:'qcm',k:'caire',g:'caire',q:'Au Caire, où se trouve le quartier pauvre de Ramlet Bulaq ?',o:['Très loin des tours de luxe','Juste à côté des tours de luxe','De l’autre côté du Nil'],c:1,e:'Il est au pied des tours Nile City, de l’autre côté de la rue. Ses habitants n’ont ni eau courante ni électricité.'}]},
 {id:'a16',s:'',n:'Nord et Sud dans un pays : l’Italie',i:'Cette carte est redessinée d’après le doc 2 du cahier.',g:'italie',q:[
  {t:'qcm',q:'Où se trouvent les régions les plus riches ?',o:['Au nord','Au sud','Dans les îles'],c:0,e:'Elles sont en rouge, par exemple autour de Milan.'},
  {t:'tri',q:'Cette ville est-elle dans une région riche ou plus pauvre ?',cats:['Riche','Plus pauvre'],l:[['Milan',0],['Naples',1],['Palerme',1]],e:'Milan est au nord. Naples et Palerme sont au sud.'},
@@ -72,9 +73,9 @@ const ACTIVITES=[
  {t:'tri',q:'À quel pays correspond chaque défi ?',cats:['Pays A','Pays B'],l:[['Construire des écoles',0],['Payer les retraites',1],['Nourrir toute la population',0],['Trouver assez d’actifs',1],['Vacciner et soigner beaucoup d’enfants',0]],e:'A : une population jeune qui augmente vite. B : une population qui vieillit.'}]},
 {id:'a6',s:'',n:'Le zoom : trois échelles',i:'',q:[
  {t:'tri',q:'À quelle échelle se trouve chaque inégalité ?',cats:['Monde','Pays','Ville'],l:[['La France a un IDH de plus de 0,8, l’Égypte de 0,5 à 0,7',0],['Le nord de l’Italie est plus riche que le sud',1],['Kalliste et La Cadenelle, à Marseille',2],['L’Ouest et l’Est de la Turquie',1],['Les tours Nile City et le quartier à leurs pieds',2],['Les pays émergents et les PMA',0]],e:'Les inégalités existent à toutes les échelles : c’est l’idée centrale du chapitre.'},
- {t:'txt',g:'marseille',q:'Donne un exemple précis à l’échelle d’une ville, avec un chiffre ou un fait.',m:'À Marseille, en 2009, le revenu médian était de 3 374 € par mois à La Cadenelle et de 296 € à Kalliste.',r:4}]},
+ {t:'txt',g:'deuxvilles',q:'Donne un exemple précis à l’échelle d’une ville, avec un chiffre ou un fait.',m:'À Marseille, en 2009, le revenu médian était de 3 374 € par mois à La Cadenelle et de 296 € à Kalliste.',r:4}]},
 {id:'a7',s:'Séance 3 : rédiger',n:'Deux villes, deux inégalités',i:'Astuce : tu peux dicter avec le micro du clavier de l’iPhone, puis relire et corriger.',q:[
- {t:'txt',g:'marseille',q:'Compare Marseille et Le Caire en 5 lignes : un point commun, une différence.',r:8,mots:['Marseille','Caire'],m:'<b>Point commun :</b> des riches et des pauvres vivent dans la même ville.<br><b>Différences possibles :</b> à Marseille, l’inégalité oppose des quartiers éloignés (Nord et Sud) ; au Caire, elle se voit dans un même quartier. Au Caire, les plus pauvres du quartier étudié n’ont ni eau courante ni électricité.'}]},
+ {t:'txt',g:'deuxvilles',q:'Compare Marseille et Le Caire en 5 lignes : un point commun, une différence.',r:8,mots:['Marseille','Caire'],m:'<b>Point commun :</b> des riches et des pauvres vivent dans la même ville.<br><b>Différences possibles :</b> à Marseille, l’inégalité oppose des quartiers éloignés de plusieurs kilomètres (Nord et Sud) ; au Caire, elle se voit dans un même quartier : il suffit de traverser la rue. Au Caire, les plus pauvres du quartier étudié n’ont ni eau courante ni électricité.'}]},
 {id:'a8',s:'',n:'Réponse longue',i:'',q:[
  {t:'txt',q:'En 10 à 12 lignes, montre que les inégalités de richesse existent à toutes les échelles.',r:14,mots:['fracture Nord-Sud','IDH','émergent','PMA','échelle'],m:'<b>Exemple de début :</b> « Les inégalités de richesse existent à toutes les échelles. À l’échelle mondiale, une fracture Nord-Sud sépare les pays développés, dont l’IDH est élevé, des pays en développement. »',ck:['une phrase d’introduction qui répond à la question','le monde : fracture Nord-Sud et IDH','les Suds : pays émergents et PMA','un pays : Italie ou Turquie, avec le sens de la fracture','une ville : Marseille ou Le Caire, avec un fait précis']}]},
 {id:'a9',s:'',n:'Le lien entre les deux chapitres',i:'',q:[
@@ -93,7 +94,7 @@ const BILAN=[['Chapitre 2',[
  ['définir IDH, pays émergent et PMA','a1.0 a1.1 a1.2 a3.0 a5.0'],
  ['expliquer la fracture Nord-Sud','a2.1 a3.1 a10.2 a10.3 a10.4 a14 a15.0'],
  ['expliquer pourquoi on dit « les Nords » et « les Suds »','a3.2 a3.3 a6.0'],
- ['donner un exemple dans un pays et un dans une ville','a3.4 a4.3 a6.1 a7 a8 a15.2 a15.3 a16.1 a16.2'],
+ ['donner un exemple dans un pays et un dans une ville','a3.4 a4.3 a6.1 a7 a8 a15.2 a15.3 a15.caire a16.1 a16.2'],
  ['lire une carte avec sa légende','a4.0 a4.1 a4.2 a10.1 a15.1 a16.0'],
  ['situer les pays et les villes étudiés','a2.0 a10.0']]],
 ['Chapitre 1',[
