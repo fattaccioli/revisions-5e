@@ -1,6 +1,8 @@
 // Fichier écrit par maj-pwa.py : ne pas modifier à la main.
-const VERSION="70aaa127f833";
+const VERSION="c69d067b3b6b";
 const FICHIERS=[
+ "./francais/yvain/cartes.js",
+ "./francais/yvain/",
  "./geographie/chapitres/1-croissance-demographique/cartes.js",
  "./geographie/chapitres/1-croissance-demographique/contenu.js",
  "./geographie/chapitres/1-croissance-demographique/",
