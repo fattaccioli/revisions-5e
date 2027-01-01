@@ -3,7 +3,7 @@
 Sites de révision pour téléphone, une matière par dossier.
 
 - [Géographie](geographie/)
-- [Français : Yvain ou le Chevalier au lion](francais/yvain/) : flashcards (`cartes.js`). La page réutilise le moteur et le style de `geographie/commun/`. Ne pas changer les identifiants des cartes : la progression serait perdue.
+- [Français : Yvain ou le Chevalier au lion](francais/yvain/) : flashcards (`cartes.js`) classées par chapitre (`sommaire.js`). La page réutilise le moteur et le style de `geographie/commun/`. Ne pas changer les identifiants des cartes : la progression serait perdue.
 
 ## Application (PWA)
 

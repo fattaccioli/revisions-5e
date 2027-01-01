@@ -19,7 +19,7 @@ function cartes(){typos(CARTES);const P=['Tout',...new Set(CARTES.map(c=>c[1]))]
    $('#oui').onclick=sur(()=>{if(due(c)){const b=Math.min(4,(c.rate?0:B[c[0]]?.b??0)+1);B[c[0]]={b,d:jour()+JOURS[b]}}delete c.rate;ecrire(F.cle,B);file.shift();dos=false;draw()});
    $('#non').onclick=sur(()=>{B[c[0]]={b:0,d:jour()};c.rate=1;ecrire(F.cle,B);file.push(file.shift());dos=false;draw()})}else $('#ret').onclick=r}
   else $('#enc').onclick=sur(()=>{tous=true;prep();draw()});
-  arme($('#eff'),'Oui, effacer toutes les cartes sues',()=>{B={};CARTES.forEach(c=>delete c.rate);ecrire(F.cle,B);tous=false;prep();draw()});
+  arme($('#eff'),'Oui, effacer toutes les cartes sues',()=>{CARTES.forEach(c=>{delete B[c[0]];delete c.rate});ecrire(F.cle,B);tous=false;prep();draw()});
   app.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{paq=b.dataset.p;tous=false;prep();draw()})};
  prep();draw()}
 Promise.all(F.sources.map(u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=s.onerror=r;document.head.append(s)}))).then(cartes);

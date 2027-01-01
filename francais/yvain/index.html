@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<title>Flashcards – Yvain ou le Chevalier au lion</title>
+<title>Yvain ou le Chevalier au lion</title>
 <meta name="description" content="Flashcards sur le roman de Chrétien de Troyes">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -10,9 +10,18 @@
 <link rel="apple-touch-icon" href="../../icones/icone-180.png"><link rel="icon" href="../../icones/icone-192.png">
 <script src="../../pwa.js" defer></script>
 </head><body>
-<div id="app"></div>
-<script>window.FLASH={cle:'fr5e-yvain-cartes',titre:'Yvain',retour:'../../',texte:'Toutes les matières',sources:['cartes.js']}</script>
+<div class="top"><div class="in"><a class="retour" href="../../">Toutes les matières</a><h1>Yvain ou le Chevalier au lion</h1><p style="margin:0">Des flashcards pour chaque chapitre du guide, dans l’ordre de l’histoire.</p></div></div>
+<main><ul class="list" id="som"></ul>
+<p class="mut" style="margin-top:24px">La barre montre les cartes que tu sais déjà.</p></main>
 <script src="../../geographie/commun/geo.js"></script>
 <script src="../../geographie/commun/outils.js"></script>
-<script src="../../geographie/commun/flashcards.js"></script>
+<script src="sommaire.js"></script>
+<script>const CARTES=[]</script>
+<script src="cartes.js"></script>
+<script>
+const voir=()=>{const B=lire('fr5e-yvain-cartes',{});
+$('#som').innerHTML=SOMMAIRE.map(([h,t,f])=>{const L=CARTES.filter(f),s=L.filter(c=>B[c[0]]?.b>0).length;
+return `<li><a href="flashcards/#${h}"><span><b>${t}</b><span class="mut">${s} sur ${L.length} cartes sues</span></span><span class="pct ${s==L.length?'full':''}"><i style="width:${s/L.length*100}%"></i></span></a></li>`}).join('')};
+voir();addEventListener('pageshow',voir);
+</script>
 </body></html>

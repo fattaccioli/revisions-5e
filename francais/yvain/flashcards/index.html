@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Flashcards – Yvain ou le Chevalier au lion</title>
+<meta name="description" content="Flashcards sur le roman de Chrétien de Troyes">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="../../../geographie/commun/style.css">
+<link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#0f6a80">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Révisions 5e">
+<link rel="apple-touch-icon" href="../../../icones/icone-180.png"><link rel="icon" href="../../../icones/icone-192.png">
+<script src="../../../pwa.js" defer></script>
+</head><body>
+<div id="app"></div>
+<script src="../sommaire.js"></script>
+<script>const PARTIE=SOMMAIRE.find(p=>p[0]==location.hash.slice(1))||SOMMAIRE.find(p=>p[0]=='tout');
+window.FLASH={cle:'fr5e-yvain-cartes',titre:PARTIE[1],retour:'../',texte:'Sommaire d’Yvain',sources:['../cartes.js','filtre.js']}</script>
+<script src="../../../geographie/commun/geo.js"></script>
+<script src="../../../geographie/commun/outils.js"></script>
+<script src="../../../geographie/commun/flashcards.js"></script>
+</body></html>
