@@ -14,6 +14,7 @@ const FICHE=`<h1>L’essentiel du chapitre 2</h1>
 <p><b>PMA (pays les moins avancés).</b> Pays les plus pauvres du monde, qui doivent encore satisfaire les besoins de base de leur population.</p>
 <p><b>Échelle.</b> Niveau auquel on observe : mondial, régional, national, local. Sur une carte, c’est aussi le rapport entre la distance sur la carte et la distance réelle.</p>
 <p><b>Transition démographique (chapitre 1).</b> Passage d’une forte natalité et d’une forte mortalité à une faible natalité et une faible mortalité. La mortalité baisse en premier : pendant ce temps, la population augmente vite.</p>
+${DIFF}
 <h3>I. Une fracture Nord-Sud</h3>
 <p>Les pays développés se trouvent surtout au Nord, les pays en développement surtout au Sud.</p>
 <p><b>Attention au piège :</b> « Nord » et « Sud » parlent ici de richesse. L’Inde, l’Égypte et le Nigéria sont au nord de l’équateur, mais font partie des « Suds ».</p>
@@ -24,9 +25,8 @@ const FICHE=`<h1>L’essentiel du chapitre 2</h1>
 <table><tr><th>Lieu</th><th>Type de pays</th><th>À retenir</th></tr>
 <tr><td><b>Italie</b><br>pays</td><td>Développé<br>IDH de plus de 0,8</td><td>Nord riche, Sud plus pauvre</td></tr>
 <tr><td><b>Turquie</b><br>pays</td><td>Émergent<br>IDH de 0,7 à 0,8</td><td>Ouest riche, Est pauvre</td></tr>
-<tr><td><b>Marseille</b><br>ville</td><td>Développé (France)</td><td>Nord pauvre, Sud plus riche</td></tr>
-<tr><td><b>Le Caire</b><br>ville</td><td>En développement (Égypte)<br>IDH de 0,5 à 0,7</td><td>Tours de luxe à côté d’habitants sans eau courante ni électricité</td></tr></table>`;
-// Flashcards : [identifiant, paquet, recto, verso]
+<tr><td><b>Marseille</b><br>ville</td><td>Développé (France)</td><td>Nord pauvre : plus de 40 % de pauvreté dans plusieurs arrondissements. Sud plus riche.<br>Revenu médian en 2009 : 296 € par mois à Kalliste (nord), 3 374 € à La Cadenelle (sud)</td></tr>
+<tr><td><b>Le Caire</b><br>ville</td><td>En développement (Égypte)<br>IDH de 0,5 à 0,7</td><td>Tours de luxe (Nile City) à côté d’habitants sans eau courante ni électricité</td></tr></table>`;
 const ACTIVITES=[
 {id:'a1',s:'Séance 1 : les mots et les lieux',n:'Définir',i:'Écris ta définition, puis compare avec le modèle.',q:[
  def('IDH (avec ses trois critères)','Indice de 0 à 1 qui mesure le développement d’un pays à partir du PIB par habitant, de l’espérance de vie et de l’éducation.'),
@@ -45,9 +45,9 @@ const ACTIVITES=[
  vf('Dans un pays développé, tout le monde est riche.',0,'À Marseille, plusieurs arrondissements ont plus de 40 % de pauvreté.'),
  vf('En Turquie, les régions les plus riches sont à l’Est.',0,'Elles sont à l’Ouest.'),
  vf('La population des pays pauvres augmente plus vite que celle des pays développés.',1,'Ils sont au début de leur transition démographique.')]},
-{id:'a4',s:'Séance 2 : les documents',n:'Lire une carte : la Turquie',i:'Ouvre ton cahier au doc 3, « Les inégalités de richesses en Turquie ».',q:[
+{id:'a4',s:'Séance 2 : les documents',n:'Lire une carte : la Turquie',i:'Cette carte est redessinée d’après le doc 3 du cahier.',g:'turquie',q:[
  {t:'qcm',q:'Quel indicateur la carte utilise-t-elle ?',o:['L’IDH','Le PIB par habitant','Le taux de pauvreté'],c:1,e:'La légende donne le PIB par habitant, en dollars par an.'},
- {t:'qcm',q:'Que représente la couleur la plus foncée ?',o:['Les régions les plus riches','Les régions les plus peuplées','Les régions pauvres'],c:0,e:'Plus de 18 000 dollars par habitant et par an.'},
+ {t:'qcm',q:'Que représentent les régions en rouge ?',o:['Les régions les plus riches','Les régions les plus peuplées','Les régions pauvres'],c:0,e:'Plus de 18 000 dollars par habitant et par an.'},
  {t:'qcm',q:'Où se trouve Istanbul ?',o:['À l’est, dans une région pauvre','Au centre, dans une région intermédiaire','Au nord-ouest, dans une région riche'],c:2,e:'Istanbul est dans la région de Marmara, au nord-ouest.'},
  {t:'txt',q:'Décris la fracture en une phrase, avec deux chiffres de la légende.',m:'« À l’Ouest, le PIB par habitant dépasse 18 000 dollars par an, alors qu’à l’Est il est inférieur à 9 000 dollars : c’est une fracture Est-Ouest. »',r:4}]},
 {id:'a5',s:'',n:'L’enquête des deux pays',i:'Ces deux pays sont inventés.',h:'<table><tr><th></th><th>Pays A</th><th>Pays B</th></tr><tr><td>IDH</td><td>0,45</td><td>0,92</td></tr><tr><td>Natalité</td><td>37 ‰</td><td>10 ‰</td></tr><tr><td>Mortalité</td><td>12 ‰</td><td>9 ‰</td></tr></table><br>',q:[
@@ -55,7 +55,7 @@ const ACTIVITES=[
  {t:'num',q:'Accroissement naturel du pays A ?',v:25,u:'‰',e:'37 − 12 = 25 ‰'},
  {t:'num',q:'Accroissement naturel du pays B ?',v:1,u:'‰',e:'10 − 9 = 1 ‰'},
  {t:'qcm',q:'Lequel a terminé sa transition démographique ?',o:['Le pays A, car sa natalité est forte','Le pays B, car sa natalité et sa mortalité sont faibles','Les deux'],c:1,e:'À la fin de la transition, les deux taux sont faibles.'},
- {t:'tri',q:'À quel pays correspond chaque défi ?',cats:['Pays A','Pays B'],l:[['Construire des écoles',0],['Payer les retraites',1],['Nourrir toute la population',0],['Trouver assez d’actifs',1],['Développer l’accès aux soins',0]],e:'A : une population jeune qui augmente vite. B : une population qui vieillit.'}]},
+ {t:'tri',q:'À quel pays correspond chaque défi ?',cats:['Pays A','Pays B'],l:[['Construire des écoles',0],['Payer les retraites',1],['Nourrir toute la population',0],['Trouver assez d’actifs',1],['Vacciner et soigner beaucoup d’enfants',0]],e:'A : une population jeune qui augmente vite. B : une population qui vieillit.'}]},
 {id:'a6',s:'',n:'Le zoom : trois échelles',i:'',q:[
  {t:'tri',q:'À quelle échelle se trouve chaque inégalité ?',cats:['Monde','Pays','Ville'],l:[['La France a un IDH de plus de 0,8, l’Égypte de 0,5 à 0,7',0],['Le nord de l’Italie est plus riche que le sud',1],['Kalliste et La Cadenelle, à Marseille',2],['L’Ouest et l’Est de la Turquie',1],['Les tours Nile City et le quartier à leurs pieds',2],['Les pays émergents et les PMA',0]],e:'Les inégalités existent à toutes les échelles : c’est l’idée centrale du chapitre.'},
  {t:'txt',q:'Donne un exemple précis à l’échelle d’une ville, avec un chiffre ou un fait.',m:'À Marseille, en 2009, le revenu médian était de 3 374 € par mois à La Cadenelle et de 296 € à Kalliste.',r:4}]},
@@ -72,5 +72,19 @@ const ACTIVITES=[
  {t:'qcm',q:'La Turquie est à la même latitude que l’Espagne. Pourquoi est-elle du côté Sud ?',o:['Parce qu’elle est en Asie','Parce que c’est un pays émergent, moins développé','Parce qu’il y fait plus chaud'],c:1,e:'La limite sépare des niveaux de développement, pas des latitudes.'},
  {t:'qcm',q:'En Méditerranée, les pays développés se trouvent surtout sur…',o:['la rive nord','la rive sud','la rive est'],c:0,e:'Les pays en développement sont surtout sur les rives sud et est.'}]},
 NIGERIA,TRANSITION,UE_USA];
-const BILAN=[['Chapitre 2',['définir IDH, pays émergent et PMA','expliquer la fracture Nord-Sud','expliquer pourquoi on dit « les Nords » et « les Suds »','donner un exemple dans un pays et un dans une ville','lire une carte avec sa légende']],['Chapitre 1',['définir natalité, mortalité, fécondité, mortalité infantile et accroissement naturel','expliquer la transition démographique','citer les deux pays les plus peuplés','expliquer ce qu’est une carte par anamorphose','donner les défis d’un pays pauvre qui grandit et d’un pays riche qui vieillit']]];
+// Chaque ligne du bilan : [texte, questions qui la mesurent ('a1' = toute l'activité), remarque]
+const BILAN=[['Chapitre 2',[
+ ['définir IDH, pays émergent et PMA','a1.0 a1.1 a1.2 a3.0 a5.0'],
+ ['expliquer la fracture Nord-Sud','a2.1 a3.1 a10.2 a10.3 a10.4'],
+ ['expliquer pourquoi on dit « les Nords » et « les Suds »','a3.2 a3.3 a6.0'],
+ ['donner un exemple dans un pays et un dans une ville','a3.4 a4.3 a6.1 a7 a8'],
+ ['lire une carte avec sa légende','a4.0 a4.1 a4.2 a10.1'],
+ ['situer les pays et les villes étudiés','a2.0 a10.0']]],
+['Chapitre 1',[
+ ['définir natalité, mortalité, fécondité, mortalité infantile et accroissement naturel','a1.3 a1.4 a5.1 a5.2'],
+ ['expliquer la transition démographique','a1.5 a5.3 a12'],
+ ['citer les deux pays les plus peuplés','','Les questions sont dans le chapitre 1.'],
+ ['expliquer ce qu’est une carte par anamorphose','','Les questions sont dans le chapitre 1.'],
+ ['donner les défis d’un pays pauvre qui grandit et d’un pays riche qui vieillit','a3.5 a5.4 a9'],
+ ['tracer et comparer des courbes','a11 a13']]]];
 const ORAL='Explique le chapitre 2 à quelqu’un de ta famille, avec seulement ces mots : Nord-Sud, Nords et Suds, Italie, Turquie, Marseille, Le Caire. La personne te pose ensuite deux questions sur le chapitre 1.';

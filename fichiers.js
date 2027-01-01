@@ -1,0 +1,31 @@
+// Fichier écrit par maj-pwa.py : ne pas modifier à la main.
+const VERSION="70aaa127f833";
+const FICHIERS=[
+ "./geographie/chapitres/1-croissance-demographique/cartes.js",
+ "./geographie/chapitres/1-croissance-demographique/contenu.js",
+ "./geographie/chapitres/1-croissance-demographique/",
+ "./geographie/chapitres/2-richesse-et-pauvrete/cartes.js",
+ "./geographie/chapitres/2-richesse-et-pauvrete/contenu.js",
+ "./geographie/chapitres/2-richesse-et-pauvrete/corrige.pdf",
+ "./geographie/chapitres/2-richesse-et-pauvrete/fiche-et-activites.pdf",
+ "./geographie/chapitres/2-richesse-et-pauvrete/",
+ "./geographie/commun/accueil.js",
+ "./geographie/commun/activites.js",
+ "./geographie/commun/annee.js",
+ "./geographie/commun/flashcards.js",
+ "./geographie/commun/geo.js",
+ "./geographie/commun/outils.js",
+ "./geographie/commun/overpass-latin-400-normal.woff2",
+ "./geographie/commun/overpass-latin-600-normal.woff2",
+ "./geographie/commun/overpass-latin-800-normal.woff2",
+ "./geographie/commun/partage.js",
+ "./geographie/commun/style.css",
+ "./geographie/flashcards/",
+ "./geographie/",
+ "./icones/icone-180.png",
+ "./icones/icone-192.png",
+ "./icones/icone-512.png",
+ "./",
+ "./manifest.webmanifest",
+ "./pwa.js"
+];

@@ -11,11 +11,13 @@ const FICHE=`<h1>L’essentiel du chapitre 1</h1>
 <p><b>Accroissement naturel.</b> Différence entre le taux de natalité et le taux de mortalité.</p>
 <p><b>Taux de fécondité.</b> Nombre moyen d’enfants par femme en âge de procréer (entre 15 et 49 ans).</p>
 <p><b>Mortalité infantile.</b> Décès d’enfants de moins de 1 an.</p>
-<p><b>Transition démographique.</b> Passage d’une forte natalité et d’une forte mortalité à une faible natalité et une faible mortalité.</p>
-<p><b>Carte par anamorphose.</b> Carte déformée qui met en avant un phénomène : plus un pays est peuplé, plus il est grand.</p>
+<p><b>Transition démographique.</b> Passage d’une forte natalité et d’une forte mortalité à une faible natalité et une faible mortalité. La mortalité baisse en premier : pendant ce temps, la population augmente vite.</p>
+${DIFF}
+<p style="margin-top:14px"><b>Carte par anamorphose.</b> Carte déformée qui met en avant un phénomène : plus un pays est peuplé, plus il est grand.</p>
 <h3>I. L’Inde, un pays émergent d’Asie</h3>
-<p>C’est le pays le plus peuplé du monde : environ 400 millions d’habitants dans les années 1960, 1 464 millions en 2025. La mortalité a fortement diminué, alors que la natalité est restée élevée plus longtemps.</p>
+<p>C’est le pays le plus peuplé du monde, devant la Chine : environ 400 millions d’habitants dans les années 1960, 1 464 millions en 2025. La mortalité a fortement diminué, alors que la natalité est restée élevée plus longtemps.</p>
 <p>La fécondité est plus forte au Nord qu’au Sud, où les femmes sont plus instruites et ont davantage accès à la contraception.</p>
+<p><b>Révolution verte :</b> dans les années 1960, l’Inde a fortement augmenté sa production agricole grâce aux machines, aux engrais et aux pesticides. Mais 800 millions d’Indiens n’ont toujours pas accès à une nourriture diversifiée.</p>
 <p><b>Défis :</b> réduire les inégalités, développer l’accès à l’emploi, à la nourriture, aux soins et au logement, protéger l’environnement.</p>
 <h3>II. Le Nigéria, un pays en développement d’Afrique</h3>
 <p>Sa population est passée de 45 millions en 1960 à 240 millions en 2025. Elle est très jeune : 60 % ont moins de 24 ans. L’exode rural fait grossir les villes comme Lagos.</p>
@@ -29,15 +31,18 @@ const FICHE=`<h1>L’essentiel du chapitre 1</h1>
 <p>Les ressources de la Terre sont limitées. Il faut un <b>développement durable</b>, qui satisfait les besoins des humains sans que la Terre et ses habitants en souffrent.</p>`;
 const ACTIVITES=[
 {id:'a1',s:'Séance 1 : les mots et les lieux',n:'Définir',i:'Écris ta définition, puis compare avec le modèle.',q:[
+ {...def('Croissance démographique','Augmentation de la population.'),k:'cd'},
+ {...def('Taux de natalité (attention à l’unité)','Nombre de naissances par an pour 1 000 habitants. Il s’écrit en ‰.'),k:'nat'},
  def('Taux de mortalité (attention à l’unité)','Nombre de décès par an pour 1 000 habitants. Il s’écrit en ‰.'),
  def('Taux de fécondité','Nombre moyen d’enfants par femme en âge de procréer (entre 15 et 49 ans).'),
  def('Mortalité infantile','Décès d’enfants de moins de 1 an.'),
  def('Accroissement naturel','Différence entre le taux de natalité et le taux de mortalité.'),
  def('Transition démographique','Passage d’une forte natalité et d’une forte mortalité à une faible natalité et une faible mortalité.'),
  def('Carte par anamorphose','Carte déformée qui met en avant un phénomène : plus un pays est peuplé, plus il est grand.')]},
-{id:'a2',s:'',n:'Localiser les pays étudiés',i:'Fais glisser la carte avec le doigt pour voir tous les continents.',q:[
+{id:'a2',s:'',n:'Localiser les pays et les continents',i:'Fais glisser la carte avec le doigt pour voir tous les continents.',q:[
  {t:'tap',map:'monde',q:'Touche le bon endroit',l:LIEUX_MONDE},
- {t:'tri',q:'Sur quel continent ?',cats:['Afrique','Amérique','Asie'],l:[['Inde',2],['Nigéria',0],['États-Unis',1],['Chine',2]],e:'Les deux pays les plus peuplés du monde, l’Inde et la Chine, sont en Asie.'}]},
+ {t:'tap',k:'cont',map:'monde',cont:1,q:'Touche le bon continent',l:['Europe','Afrique','Asie'],e:'La Russie est à la fois en Europe et en Asie.'},
+ {t:'tri',k:'tri2',q:'Sur quel continent se trouve chaque pays ?',cats:['Europe','Afrique','Asie','Amérique'],l:[['Inde',2],['Nigéria',1],['États-Unis',3],['Chine',2],['France',0]],e:'Les deux pays les plus peuplés du monde, l’Inde et la Chine, sont en Asie.'}]},
 {id:'a3',s:'',n:'Vrai ou faux ?',i:'',q:[
  vf('Le taux de natalité s’écrit en %.',0,'Il s’écrit en ‰ : c’est un nombre de naissances pour 1 000 habitants.'),
  vf('L’Inde est le pays le plus peuplé du monde.',1,'Elle est passée devant la Chine.'),
@@ -49,14 +54,26 @@ const ACTIVITES=[
  {t:'qcm',q:'Pourquoi la population indienne a-t-elle autant augmenté ?',o:['Beaucoup d’étrangers sont venus y vivre','La mortalité a fortement baissé et la natalité est restée élevée','La natalité a fortement augmenté'],c:1,e:'C’est un fort accroissement naturel.'},
  {t:'qcm',q:'Où la fécondité est-elle la plus forte en Inde ?',o:['Au Nord','Au Sud','Elle est partout la même'],c:0,e:'Au Sud, les femmes sont plus instruites et ont davantage accès à la contraception.'},
  {t:'qcm',q:'Qu’est-ce que la Révolution verte ?',o:['Une politique pour protéger les forêts','Un parti politique','Une forte hausse de la production agricole dans les années 1960'],c:2,e:'Elle repose sur les machines, les engrais et les pesticides.'},
- {t:'txt',q:'Tous les Indiens sont-ils bien nourris ? Justifie avec un chiffre.',m:'Non. L’Inde produit assez de nourriture, mais 800 millions d’Indiens n’ont pas accès à une nourriture diversifiée.',r:4}]},
+ {t:'txt',q:'Tous les Indiens sont-ils bien nourris ? Justifie avec un chiffre du cours (il n’est pas dans le tableau).',m:'Non. L’Inde produit assez de nourriture, mais 800 millions d’Indiens n’ont pas accès à une nourriture diversifiée.',r:4}]},
 {...NIGERIA,id:'a5',s:''},
 {id:'a6',s:'',n:'Le Nigéria : les défis',i:'',q:[
  {t:'qcm',q:'Que veut dire « exode rural » ?',o:['Quitter la campagne pour la ville','Quitter la ville pour la campagne','Quitter son pays'],c:0,e:'Au Nigéria, près de 6 000 personnes s’installent chaque jour à Lagos (article de 2013).'},
- {t:'tri',q:'Quel besoin correspond à chaque défi ?',cats:['Jeunes','Villes'],l:[['Construire des écoles',0],['Construire des routes et des ponts',1],['Créer des emplois pour les nouvelles générations',0],['Réduire les embouteillages et la pollution',1]],e:'60 % des habitants ont moins de 24 ans, et les villes grandissent très vite.'}]},
+ {t:'tri',q:'Cette action répond-elle surtout aux besoins des jeunes ou à ceux des villes ?',cats:['Jeunes','Villes'],l:[['Construire des écoles',0],['Construire des routes et des ponts',1],['Créer des emplois pour les nouvelles générations',0],['Réduire les embouteillages et la pollution',1]],e:'60 % des habitants ont moins de 24 ans, et les villes grandissent très vite.'}]},
 {...TRANSITION,id:'a7',s:'Séance 3 : le monde'},
-{...UE_USA,id:'a8',s:''},
+{...UE_USA,id:'a8',s:'',q:[...UE_USA.q,
+ {t:'tri',k:'sol',q:'Le vieillissement de la population : problème ou solution ?',cats:['Problème','Solution'],l:[['Recourir à l’immigration',1],['Il y a moins d’actifs',0],['Allonger l’âge de départ à la retraite',1],['Il y a plus de retraités',0],['Encourager les naissances',1]],e:'Moins d’actifs doivent payer les retraites de plus de retraités. Les trois solutions étudiées en classe cherchent à avoir plus d’actifs.'}]},
 {id:'a9',s:'',n:'Rédiger : deux types de défis',i:'Astuce : tu peux dicter avec le micro du clavier de l’iPhone, puis relire et corriger.',q:[
  {t:'txt',q:'En 8 lignes, compare les défis d’un pays pauvre dont la population augmente et ceux d’un pays développé dont la population vieillit.',r:10,mots:['Nigéria','transition démographique','actifs','retraités'],m:'Vérifie que ta réponse contient ces idées :',ck:['pays pauvre : population jeune, début de la transition démographique','il faut des écoles, des soins, des emplois, de la nourriture','pays développé : natalité faible, population qui vieillit','moins d’actifs et plus de retraités','un exemple de pays pour chaque cas']}]}];
-const BILAN=[['Pour l’évaluation, je sais…',['définir les mots du chapitre','localiser l’Inde, le Nigéria, les États-Unis, l’Europe, l’Afrique et l’Asie','citer les deux pays les plus peuplés de la planète','lire et expliquer un graphique','lire et expliquer une carte','expliquer ce qu’est une carte par anamorphose','expliquer la croissance démographique dans les pays pauvres et émergents','expliquer les défis que pose cette croissance','expliquer le ralentissement de la croissance dans les pays développés','expliquer les défis que pose ce ralentissement']]];
+// Chaque ligne du bilan : [texte, questions qui la mesurent ('a1' = toute l'activité), remarque]
+const BILAN=[['Pour l’évaluation, je sais…',[
+ ['définir les mots du chapitre','a1.cd a1.nat a1.0 a1.1 a1.2 a1.3 a1.4 a3.0'],
+ ['localiser l’Inde, le Nigéria, les États-Unis, l’Europe, l’Afrique et l’Asie','a2'],
+ ['citer les deux pays les plus peuplés de la planète','a3.1'],
+ ['lire et expliquer un graphique','a5 a7.0 a7.1 a7.2 a8.0 a8.1 a8.2 a8.3'],
+ ['lire et expliquer une carte','','Entraîne-toi avec la carte de la Turquie (chapitre 2, activité 4) et le doc 5 du cahier.'],
+ ['expliquer ce qu’est une carte par anamorphose','a1.5'],
+ ['expliquer la croissance démographique dans les pays pauvres et émergents','a3.2 a4.0 a4.1 a4.2 a7.avant a7.pendant a7.apres a7.vite a7.3 a7.ecovf a7.eco'],
+ ['expliquer les défis que pose cette croissance','a4.3 a4.4 a6'],
+ ['expliquer le ralentissement de la croissance dans les pays développés','a3.3 a3.4 a8.4'],
+ ['expliquer les défis que pose ce ralentissement','a8.sol a9']]]];
 const ORAL='Explique à quelqu’un de ta famille pourquoi la population augmente vite au Nigéria et presque plus en Europe, avec les mots : natalité, mortalité, transition démographique.';
