@@ -27,7 +27,7 @@ Ne pas changer `CLE` ni les identifiants des cartes d'un chapitre déjà utilis�
 
 ## Types de questions
 
-`qcm` (choix), `num` (nombre), `txt` (réponse rédigée avec corrigé), `tri` (classer), `tap` (toucher un lieu), `peint` (colorier une carte), `points` (placer des points sur un graphique).
+`qcm` (choix), `mot` (réponse courte corrigée automatiquement), `num` (nombre), `txt` (réponse rédigée avec corrigé), `tri` (classer ; `menu:1` pour des menus déroulants), `tap` (toucher un lieu ; `cible` quand la question et le lieu ont des noms différents), `peint` (colorier une carte), `points` (placer des points sur un graphique).
 
 ## Sources
 

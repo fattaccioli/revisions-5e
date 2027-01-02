@@ -35,6 +35,14 @@ num(el,q,k,st,fin){el.innerHTML=`<form class="row" style="align-items:center"><i
  if(st){inp.value=st.v;out(st.ok)}if(S.x[k]!=null){inp.value=S.x[k];$('.e',el).innerHTML=''}
  inp.oninput=()=>{S.x[k]=inp.value;save();$('.e',el).innerHTML=''};
  $('form',el).onsubmit=e=>{e.preventDefault();const v=parseFloat(inp.value.replace(',','.'));if(isNaN(v)){$('.e',el).textContent='Écris un nombre.';return}const ok=v>=q.v-.01&&v<=(q.max||q.v)+.01;delete S.x[k];fin(ok,inp.value);out(ok);inp.blur()}},
+// mot : réponse courte écrite, corrigée toute seule. q.v = réponses acceptées, la première est le modèle ; q.pro = pronoms sujets facultatifs
+mot(el,q,k,st,fin){el.innerHTML=`<form class="row" style="align-items:center"><input type="text" class="mot" id="${k}" lang="it" aria-label="Réponse" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"> <button class="btn">Vérifier</button></form><p class="e" aria-live="polite"></p>`;
+ const inp=$('input',el),net=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?,;]/g,' ').replace(/e'(?= |$)/g,'è').replace(/\s+/g,' ').trim(),pro=s=>q.pro?s.replace(/^(io|tu|lui|lei|noi|voi|loro) /,''):s;
+ const juge=v=>{const a=pro(net(v));return q.v.some(x=>pro(net(x))==a)?2:q.v.some(x=>norm(pro(net(x)))==norm(a))?1:0};
+ const out=v=>{const j=juge(v);$('.e',el).innerHTML=(j?OUI:NON)+(j==2?'':(j?'Attention à l’accent\u00a0: ':'Réponse\u00a0: ')+`<b lang="it">${q.v[0]}</b>. `)+(q.e||'')};
+ if(st){inp.value=st.v;out(st.v)}if(S.x[k]!=null){inp.value=S.x[k];$('.e',el).innerHTML=''}
+ inp.oninput=()=>{S.x[k]=inp.value;save();$('.e',el).innerHTML=''};
+ $('form',el).onsubmit=e=>{e.preventDefault();const v=inp.value;if(!v.trim()){$('.e',el).textContent='Écris ta réponse.';return}delete S.x[k];fin(juge(v)>0,v);out(v);inp.blur()}},
 txt(el,q,k,st,fin,cours){el.innerHTML=`<textarea id="${k}" rows="${q.r}" aria-label="Ta réponse" placeholder="Écris ici…"></textarea>${q.mots?'<div class="w" aria-label="Mots à utiliser"></div>':''}<div class="row"><button class="btn v">Voir le corrigé</button>${q.r>6?'<button class="btn alt cp">Copier ma réponse</button>':''}</div><div class="s"></div>`;
  const ta=$('textarea',el);ta.value=S.x[k]||'';
  const mots=()=>{if(q.mots)$('.w',el).innerHTML=q.mots.map(m=>`<span class="${norm(ta.value).includes(norm(m))?'in1':''}">${m}</span>`).join('')};mots();
@@ -46,28 +54,31 @@ txt(el,q,k,st,fin,cours){el.innerHTML=`<textarea id="${k}" rows="${q.r}" aria-la
   else if(b.matches('.cp')){try{await navigator.clipboard.writeText(ta.value);b.textContent='Copié'}catch(x){ta.focus();ta.select()}}
   else if(b.dataset.r){const ok=b.dataset.r=='1';fin(ok,0);el.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x==b));$('.m',el).innerHTML=note(ok)}}},
 tri(el,q,k,st,fin,cours){const r=[...(st?.v||S.p[k]||[])];
- const draw=()=>{el.innerHTML=q.l.map(([n,c],i)=>`<div style="margin:0 0 14px">${n}<div class="chips" style="margin:6px 0 0">${q.cats.map((t,j)=>`<button data-i="${i}" data-j="${j}" aria-pressed="${r[i]===j}">${t}</button>`).join('')}${st?(r[i]===c?'<b class="ok" style="align-self:center">Juste</b>':`<b class="no" style="align-self:center">Réponse : ${q.cats[c]}</b>`):''}</div></div>`).join('')+(st?`<p class="e">${q.e}</p>${q.fin?G[q.fin]():''}`:'<button class="btn go">Vérifier</button><p class="e" aria-live="polite"></p>')};
- draw();el.onclick=e=>{const b=e.target.closest('button');if(!b||st)return;if(b.matches('.go')){if(q.l.some((_,i)=>r[i]==null)){$('.e',el).textContent='Réponds d’abord à toutes les lignes.';return}st={v:[...r]};fin(q.l.every((l,i)=>r[i]===l[1]),st.v);draw()}else{r[b.dataset.i]=+b.dataset.j;cours([...r]);b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b))}}},
-tap(el,q,k,st,fin,cours){let p,t0=0;const nb=q.l.length,villes=new Set(q.cont?[]:M[q.map].c.map(c=>c[0])),svg=()=>$('.mm svg',el);
+ const menu=()=>q.l.map(([n,c],i)=>`<div class="lig"><span>${n}</span><select data-i="${i}" aria-label="${n}" ${st?'disabled':''}><option value="">Choisis…</option>${q.cats.map((t,j)=>`<option value="${j}" ${r[i]===j?'selected':''}>${t}</option>`).join('')}</select>${st?(r[i]===c?'<b class="ok">Juste</b>':`<b class="no">Réponse\u00a0: ${q.cats[c]}</b>`):''}</div>`).join('');
+ const draw=()=>{el.innerHTML=(q.menu?menu():q.l.map(([n,c],i)=>`<div style="margin:0 0 14px">${n}<div class="chips" style="margin:6px 0 0">${q.cats.map((t,j)=>`<button data-i="${i}" data-j="${j}" aria-pressed="${r[i]===j}">${t}</button>`).join('')}${st?(r[i]===c?'<b class="ok" style="align-self:center">Juste</b>':`<b class="no" style="align-self:center">Réponse : ${q.cats[c]}</b>`):''}</div></div>`).join(''))+(st?`<p class="e">${q.e}</p>${q.fin?G[q.fin]():''}`:'<button class="btn go">Vérifier</button><p class="e" aria-live="polite"></p>')};
+ draw();if(q.menu)el.onchange=e=>{const s=e.target;if(st||s.tagName!='SELECT')return;if(s.value==='')delete r[s.dataset.i];else r[s.dataset.i]=+s.value;cours([...r])};
+ el.onclick=e=>{const b=e.target.closest('button');if(!b||st)return;if(b.matches('.go')){if(q.l.some((_,i)=>r[i]==null)){$('.e',el).textContent='Réponds d’abord à toutes les lignes.';return}st={v:[...r]};fin(q.l.every((l,i)=>r[i]===l[1]),st.v);draw()}else{r[b.dataset.i]=+b.dataset.j;cours([...r]);b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b))}}},
+// tap : q.cible = {ce qui est demandé : lieu à toucher} quand les deux diffèrent ; q.dit = {ce qui est demandé : phrase après une bonne réponse}
+tap(el,q,k,st,fin,cours){const lieu=i=>q.cible?.[q.l[i]]||q.l[i],tous=q.l.map((_,i)=>lieu(i));let p,t0=0;const nb=q.l.length,villes=new Set(q.cont?[]:M[q.map].c.map(c=>c[0])),svg=()=>$('.mm svg',el);
  const re=()=>{const b=$('.re',el);b.hidden=false;b.onclick=()=>{p={i:0,err:0,bons:0};cours(p);cadre();phase()}};
  const bilan=v=>`<b class="ok">Terminé :</b> ${v} sur ${nb} du premier coup.`;
  const cadre=()=>el.innerHTML='<p class="ask" aria-live="polite"></p><div class="mm"></div><p class="e" aria-live="polite"></p><button class="btn alt re" hidden>Recommencer la carte</button>';
  const nom=n=>{const[x,y]=place(q.map,n);etiq(svg(),n,x,y)};
  const lieux=n=>svg().querySelectorAll(`path[data-n="${n}"]`);
- const phase=()=>{const b=q.l[p.i],v=villes.has(b),vus=q.l.slice(0,p.i);
-  $('.mm',el).innerHTML=carte(q.map,{villes:v&&q.l,cont:q.cont,cls:n=>vus.includes(n)?'done':n?'':'x'});centre(el);vus.filter(n=>villes.has(n)==v).forEach(nom);svg().onclick=tape;demande();if(p.err>1)indice()};
+ const phase=()=>{const b=lieu(p.i),v=villes.has(b),vus=[...new Set(tous.slice(0,p.i))];
+  $('.mm',el).innerHTML=carte(q.map,{villes:v&&tous,cont:q.cont,cls:n=>vus.includes(n)?'done':n?'':'x'});centre(el);vus.filter(n=>villes.has(n)==v).forEach(nom);svg().onclick=tape;demande();if(p.err>1)indice()};
  const demande=()=>$('.ask',el).textContent=`${q.l[p.i]} (${p.i+1} sur ${nb})`;
- const indice=()=>{const b=q.l[p.i];if(villes.has(b))[...svg().querySelectorAll(`[data-n="${b}"]`)].pop().setAttribute('fill','#d6452b99');else lieux(b).forEach(x=>x.classList.add('lit'));montrer(el,q.map,b)};
+ const indice=()=>{const b=lieu(p.i);if(villes.has(b))[...svg().querySelectorAll(`[data-n="${b}"]`)].pop().setAttribute('fill','#d6452b99');else lieux(b).forEach(x=>x.classList.add('lit'));montrer(el,q.map,b)};
  const vise=e=>{// ville la plus proche du doigt, ou pays touché
-  if(!villes.has(q.l[p.i]))return e.target.closest('[data-n]');
+  if(!villes.has(lieu(p.i)))return e.target.closest('[data-n]');
   let m=24,r;svg().querySelectorAll('circle[data-n]').forEach(c=>{const b=c.getBoundingClientRect(),d=Math.hypot(e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2);if(d<m){m=d;r=c}});return r};
- const tape=e=>{const now=Date.now();if(now-t0<450)return;const b=q.l[p.i],v=villes.has(b),t=vise(e),out=$('.e',el);
+ const tape=e=>{const now=Date.now();if(now-t0<450)return;const b=lieu(p.i),v=villes.has(b),t=vise(e),out=$('.e',el);
   if(!t){if(v)out.textContent='Touche un des points noirs.';return}
   const n=t.dataset.n;
-  if(n==b||(q.cont&&t.hasAttribute('data-r')&&b=='Asie')){t0=now;if(!p.err)p.bons++;p.i++;p.err=0;out.innerHTML='<b class="ok">Oui.</b>';
-   svg().querySelectorAll('.lit').forEach(x=>x.classList.remove('lit'));if(v)svg().querySelectorAll('circle[fill^="#d6452b"]').forEach(x=>x.setAttribute('fill','transparent'));else lieux(b).forEach(x=>x.classList.add('done'));nom(b);
-   if(p.i==nb){svg().onclick=null;fin(p.bons>=nb*.7,p.bons);$('.ask',el).innerHTML=bilan(p.bons);if(q.e)out.textContent=q.e;re();return}
-   cours(p);if(villes.has(q.l[p.i])!=v){svg().onclick=null;setTimeout(()=>{if(el.isConnected)phase()},900)}else demande()}
+  if(n==b||(q.cont&&t.hasAttribute('data-r')&&b=='Asie')){t0=now;const su=tous.slice(0,p.i).includes(b);if(!p.err)p.bons++;p.i++;p.err=0;out.innerHTML='<b class="ok">Oui.</b> '+(q.dit?.[q.l[p.i-1]]||'');
+   svg().querySelectorAll('.lit').forEach(x=>x.classList.remove('lit'));if(v)svg().querySelectorAll('circle[fill^="#d6452b"]').forEach(x=>x.setAttribute('fill','transparent'));else lieux(b).forEach(x=>x.classList.add('done'));if(!su)nom(b);
+   if(p.i==nb){svg().onclick=null;fin(p.bons>=nb*.7,p.bons);$('.ask',el).innerHTML=bilan(p.bons);if(q.e)out.innerHTML+=' '+q.e;re();return}
+   cours(p);if(villes.has(lieu(p.i))!=v){svg().onclick=null;setTimeout(()=>{if(el.isConnected)phase()},900)}else demande()}
   else{t0=now;p.err++;cours(p);out.innerHTML=`<b class="no">Non.</b> ${n?'Tu as touché : '+n+'.':'Essaie encore.'}`;if(p.err>1){out.innerHTML+=' Regarde : c’est ici, en rouge.';indice()}}};
  if(S.p[k]?.i<nb){p={...S.p[k]};cadre();phase()}
  else if(st){cadre();$('.ask',el).innerHTML=bilan(points(q,st)[0]);re()}
@@ -94,7 +105,7 @@ points(el,q,k,st,fin,cours){const n0=q.l.length,d=S.p[k],o=d?.i<n0?d:st?{i:n0}:{
 // --- écrans ---
 const ETAT=()=>{const f=ACTIVITES.reduce((n,A)=>n+fait(A),0),t=Object.keys(Q).length;return{f,t,txt:f?`${pl(f,'question faite')} sur ${t}`:`${ACTIVITES.length} activités`}};
 function accueil(){const E=ETAT(),nx=ACTIVITES.find(A=>fait(A)<A.q.length);
- app.innerHTML=`<div class="top"><div class="map" style="border-radius:0;pointer-events:none">${carte('med').replace(/^<div[^>]*>|<\/div>$/g,'')}</div><div class="in"><a class="retour" href="../../">Tous les chapitres</a><h1>${TITRE}</h1><p>${typo(SOUS)}</p><p style="margin:0">${E.txt}</p></div></div>
+ app.innerHTML=`<div class="top">${typeof SANS_CARTE=='undefined'?`<div class="map" style="border-radius:0;pointer-events:none">${carte('med').replace(/^<div[^>]*>|<\/div>$/g,'')}</div>`:''}<div class="in"><a class="retour" href="../../">Tous les chapitres</a><h1>${TITRE}</h1><p>${typo(SOUS)}</p><p style="margin:0">${E.txt}</p></div></div>
  <main><div class="row">${nx?`<a class="btn" href="#${nx.id}">${E.f?'Continuer':'Commencer'}\u00a0: ${nx.n}</a>`:''}<a class="btn alt" href="../../flashcards/#${CHAPITRE}">Flashcards du chapitre</a>${PDF.some(f=>f[0]=='controle-blanc.pdf')?'<a class="btn alt" href="controle-blanc.pdf" target="_blank" rel="noopener">Contrôle blanc (PDF)</a>':''}</div>
  ${ACTIVITES.map((A,i)=>`${A.s?`${i?'</ul>':''}<h3>${A.s}</h3><ul class="list">`:''}<li><a href="#${A.id}"><span><b>${i+1}. ${A.n}</b>${somme(cles(A)).t?`<span class="sc">${phrase(cles(A))}</span>`:''}</span>${barre(fait(A),A.q.length)}</a></li>`).join('')}</ul>
  <p class="mut" style="margin-top:24px">Tes réponses restent sur ce téléphone.</p>${PDF.length?`<h3>À imprimer</h3><ul class="list">${PDF.map(([f,n])=>`<li><a href="${f}" target="_blank" rel="noopener"><span><b>${n}</b></span></a></li>`).join('')}</ul>`:''}</main>`}

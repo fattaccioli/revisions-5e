@@ -1,5 +1,5 @@
 // Fichier écrit par maj-pwa.py : ne pas modifier à la main.
-const VERSION="75863ffb9834";
+const VERSION="0e719c9827b8";
 const FICHIERS=[
  "./francais/yvain/cartes.js",
  "./francais/yvain/decrire/decrire.css",
@@ -37,6 +37,21 @@ const FICHIERS=[
  "./icones/icone-192.png",
  "./icones/icone-512.png",
  "./",
+ "./italien/chapitres/1-passe-compose/cartes.js",
+ "./italien/chapitres/1-passe-compose/contenu.js",
+ "./italien/chapitres/1-passe-compose/",
+ "./italien/chapitres/2-familles/cartes.js",
+ "./italien/chapitres/2-familles/contenu.js",
+ "./italien/chapitres/2-familles/",
+ "./italien/chapitres/3-siecles/cartes.js",
+ "./italien/chapitres/3-siecles/contenu.js",
+ "./italien/chapitres/3-siecles/",
+ "./italien/commun/annee.js",
+ "./italien/commun/cartes-italie.js",
+ "./italien/commun/geo-italie.js",
+ "./italien/commun/siecles.js",
+ "./italien/flashcards/",
+ "./italien/",
  "./manifest.webmanifest",
  "./pwa.js"
 ];

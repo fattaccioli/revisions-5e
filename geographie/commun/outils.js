@@ -14,14 +14,14 @@ const arme=(b,t,f)=>{const a=b.textContent;let z;b.onclick=()=>{if(z){clearTimeo
 // --- cartes ---
 const M={med:{p:GEO.med,c:GEO.mc,w:GEO.mw,h:GEO.mh,r:5,hit:15},monde:{p:GEO.wo,c:GEO.wc,w:GEO.ww,h:GEO.wh,r:4,hit:13}};
 function carte(k,o={}){const m=M[k];
- let s=`<svg viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="Carte muette">`+m.p.map(([n,d],i)=>{const r=n;if(o.cont)n=CONT[GEO.wk[i]];return`<path d="${d}" data-n="${n}" ${r=='Russie'?'data-r':''} class="${o.cls?.(n)||(n?'':'x')}"/>`}).join('');
+ let s=`<svg ${m.cl?`class="${m.cl}"`:''} viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="Carte muette">`+m.p.map(([n,d],i)=>{const r=n;if(o.cont)n=CONT[GEO.wk[i]];return`<path d="${d}" data-n="${n}" ${r=='Russie'?'data-r':''} class="${o.cls?.(n)||(n?'':'x')}"/>`}).join('');
  if(k=='monde')s+=`<path d="M0 ${GEO.eq}H${m.w}" style="stroke:#0f6a80;stroke-dasharray:7 5;stroke-width:1.5;fill:none;pointer-events:none"/><text x="60" y="${GEO.eq-6}">Équateur</text>`+(o.villes||o.cont?'':`<circle data-n="Italie" cx="${GEO.it[0]}" cy="${GEO.it[1]}" r="14" fill="transparent"/>`);
  if(o.limite)s+=`<path d="${GEO.line}" style="fill:none;stroke:#1d5c2e;stroke-width:4;pointer-events:none"/><text x="318" y="124" style="font-size:22px">NORD</text><text x="370" y="196" style="font-size:22px">SUD</text>`;
  if(o.villes)s+=m.c.filter(c=>o.villes.includes(c[0])).map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="${m.r}" fill="#10262e"/><circle data-n="${n}" cx="${x}" cy="${y}" r="${m.hit}" fill="transparent"/>`).join('');
  return `<div class="map ${k=='monde'?'big':''}">${s}</svg></div>`}
 const CONT={E:'Europe',F:'Afrique',A:'Asie',N:'Amérique',S:'Amérique',O:'Océanie'},OU={Europe:[641,72],Afrique:[654,262],Asie:[800,135]};
 // Où écrire le nom d'un lieu : au milieu de la plus grande partie du pays (la France, pas la Guyane)
-function place(k,n){const m=M[k],v=m.c.find(c=>c[0]==n);if(v)return[v[1],v[2]-m.hit+2];if(OU[n])return OU[n];if(k=='med'&&GEO.ml[n])return[GEO.ml[n][0],GEO.ml[n][1]+5];
+function place(k,n){const m=M[k],v=m.c.find(c=>c[0]==n);if(v)return m.lab?.[n]?[v[1]+m.lab[n][0],v[2]+m.lab[n][1]]:[v[1],v[2]-m.hit+2];if(OU[n])return OU[n];if(m.pos?.[n])return m.pos[n];if(k=='med'&&GEO.ml[n])return[GEO.ml[n][0],GEO.ml[n][1]+5];
  let g=0,r;for(const s of m.p.find(p=>p[0]==n)[1].split('M').slice(1)){const q=s.match(/-?[\d.]+/g).map(Number),x=q.filter((_,i)=>i%2==0),y=q.filter((_,i)=>i%2),a=Math.min(...x),b=Math.max(...x),c=Math.min(...y),d=Math.max(...y);if((b-a)*(d-c)>g){g=(b-a)*(d-c);r=[(a+b)/2,(c+d)/2+5]}}return r}
 function montrer(el,k,n){const m=$('.map.big',el);if(!m)return;const z=$('svg',m).getBoundingClientRect().width/M[k].w;m.scrollLeft=place(k,n)[0]*z-m.clientWidth/2}
 function centre(el){const m=$('.map.big',el);if(m)m.scrollLeft=(m.scrollWidth-m.clientWidth)*.68}

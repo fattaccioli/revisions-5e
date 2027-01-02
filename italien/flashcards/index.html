@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Flashcards – Italien 5e</title>
+<meta name="description" content="Flashcards de tous les chapitres">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="../../geographie/commun/style.css">
+<link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#0f6a80">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Révisions 5e">
+<link rel="apple-touch-icon" href="../../icones/icone-180.png"><link rel="icon" href="../../icones/icone-192.png">
+<script src="../../pwa.js" defer></script>
+</head><body>
+<div id="app"></div>
+<script src="../commun/annee.js"></script>
+<script src="../../geographie/commun/geo.js"></script>
+<script src="../../geographie/commun/outils.js"></script>
+<script src="../commun/geo-italie.js"></script>
+<script src="../commun/cartes-italie.js"></script>
+<script src="../commun/siecles.js"></script>
+<script>
+// Cartes à montrer avec certaines flashcards : it-reg-Toscana affiche la carte reg-Toscana
+const AVEC={};for(const r of REGIONS)AVEC['it-reg-'+r]='reg-'+r;for(const v in VILLES)AVEC['it-vil-'+v]='vil-'+v;
+window.FLASH={cle:'ita5e-cartes',titre:'Flashcards d’italien',cartes:AVEC,retour:'../',texte:'Tous les chapitres',sources:ANNEE.map(c=>'../chapitres/'+c.dossier+'/cartes.js'),paquet:(ANNEE.find(c=>c.id==location.hash.slice(1))||{}).paquet}</script>
+<script src="../../geographie/commun/flashcards.js"></script>
+</body></html>
